@@ -7,6 +7,8 @@ class_name bullet
 
 @export var margem_fade: float = 50.0
 
+var multiplierLabel : Resource = preload("res://scenes/minigames/multiplier.tscn")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -27,10 +29,10 @@ func _process(delta: float) -> void:
 	var rect_painel: Rect2 = panel.get_global_rect()
 
 	# 2. Calcula quanto o objeto passou para fora de cada borda
-	print(rect_painel.position.y)
-	print(pos_tela.y)
+	#print(rect_painel.position.y)
+	#print(pos_tela.y)
 	var fora_cima: float = rect_painel.position.y - pos_tela.y + 75
-	print(fora_cima)
+	#print(fora_cima)
 	var fora_baixo: float = pos_tela.y - rect_painel.end.y + 75
 
 	# Pega a maior distância para fora (se <= 0, ainda está dentro do painel)
@@ -39,3 +41,13 @@ func _process(delta: float) -> void:
 	# 3. Converte a distância em transparência (1.0 = visível, 0.0 = invisível)
 	var alpha: float = 1.0 - clamp(distancia_fora / margem_fade, 0.0, 1.0)
 	modulate.a = alpha
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if (area.is_in_group("projectile")):
+		GlobalCombat.defenseIncrease += 0.1
+		area.get_parent().queue_free()
+		queue_free()
+		var newMultiplierLabel = multiplierLabel.instantiate() as Label
+		newMultiplierLabel.text = ("+ " + str(GlobalCombat.defenseIncrease))
+		newMultiplierLabel.global_position = global_position + Vector2(13, -62)
+		get_tree().current_scene.call_deferred("add_child", newMultiplierLabel)

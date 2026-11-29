@@ -39,11 +39,12 @@ func _physics_process(delta: float) -> void:
 	#	$sprite.play("idle")
 	
 	#move_and_slide()
+	
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_attack"):
 		active_state.switch("attacking")
-		atacar()
 #		print("VAI TOMANDO")
 #		%sprite.play("attacking")
 #		pass
@@ -53,3 +54,7 @@ func atacar() -> void:
 	for body in bodies:
 		if body.is_in_group("enemy"):
 			body.enterCombat(true)
+
+func _on_sprite_frame_changed() -> void:
+	if(character_sprites.animation == "attacking") and character_sprites.frame == 3:
+		atacar()

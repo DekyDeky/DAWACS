@@ -15,3 +15,4 @@ extends Resource
 @export var textureIdleCombat: SpriteFrames
 @export var textureAttackCombat: SpriteFrames
 @export var textureHabilityCombat: SpriteFrames
+@export var textureProjectileCombat: Texture

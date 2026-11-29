@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://dokw0r1n3p27l"]
 
 [ext_resource type="Script" uid="uid://34apilsxahg6" path="res://scenes/minigames/dodge/shoot.gd" id="1_a6xgp"]
-[ext_resource type="Texture2D" uid="uid://bkjhopdrxtv27" path="res://sprites/minigames/doge/shoot.png" id="2_b6eky"]
+[ext_resource type="Texture2D" uid="uid://bkjhopdrxtv27" path="res://sprites/minigames/dodge/shoot.png" id="2_b6eky"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(3.3333335, 7.5)
 
 [node name="Shoot" type="Node2D" unique_id=1810938026]
 scale = Vector2(3, 4)
@@ -9,3 +12,10 @@ script = ExtResource("1_a6xgp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1784503055]
 texture = ExtResource("2_b6eky")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1152843209]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=614717740]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

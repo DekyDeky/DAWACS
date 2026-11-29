@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ccs0i2yk7arcb"]
 
 [ext_resource type="Script" uid="uid://c6xxxpl4kx0pq" path="res://scripts/combat/minigames/dodge/heart.gd" id="1_ipi8n"]
-[ext_resource type="Texture2D" uid="uid://xooaqbgsbf3e" path="res://sprites/minigames/doge/heart.png" id="1_xey81"]
+[ext_resource type="Texture2D" uid="uid://xooaqbgsbf3e" path="res://sprites/minigames/dodge/heart.png" id="1_xey81"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 5.414794

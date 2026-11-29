@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkjhopdrxtv27"
-path="res://.godot/imported/shoot.png-0736516bb142c5555c4241b2d015a71f.ctex"
+uid="uid://rogq1vkp27g"
+path="res://.godot/imported/attack.png-366dfa9f19afc801ab3ce7e8e5dc8a8c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/minigames/doge/shoot.png"
-dest_files=["res://.godot/imported/shoot.png-0736516bb142c5555c4241b2d015a71f.ctex"]
+source_file="res://sprites/player/attack.png"
+dest_files=["res://.godot/imported/attack.png-366dfa9f19afc801ab3ce7e8e5dc8a8c.ctex"]
 
 [params]
 

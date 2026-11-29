@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xooaqbgsbf3e"
-path="res://.godot/imported/heart.png-c1f2d7a510c9a8043b8b51c47c61badc.ctex"
+path="res://.godot/imported/heart.png-edf1db59ed9ddef800d4a5459014235f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/minigames/doge/heart.png"
-dest_files=["res://.godot/imported/heart.png-c1f2d7a510c9a8043b8b51c47c61badc.ctex"]
+source_file="res://sprites/minigames/dodge/heart.png"
+dest_files=["res://.godot/imported/heart.png-edf1db59ed9ddef800d4a5459014235f.ctex"]
 
 [params]
 

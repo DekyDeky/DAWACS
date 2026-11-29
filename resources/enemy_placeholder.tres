@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ccfsgst8ur8jr" path="res://sprites/skeleton/32x32 Side Scroller TD Skeleton Attack.png" id="3_j08wx"]
 [ext_resource type="Texture2D" uid="uid://dx03ir32pc25y" path="res://sprites/skeleton/32x32 Side Scroller TD Skeleton Move.png" id="4_g22si"]
 [ext_resource type="Texture2D" uid="uid://o2mai6b2trfk" path="res://sprites/skeleton/32x32 Side Scroller TD Skeleton Idle.png" id="4_j06e5"]
+[ext_resource type="Texture2D" uid="uid://b3q8q4ldon0ue" path="res://sprites/skeleton/bone.png" id="5_j06e5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j06e5"]
 atlas = ExtResource("3_j08wx")
@@ -333,4 +334,5 @@ textureMovement = SubResource("SpriteFrames_0yss8")
 textureAttack = SubResource("SpriteFrames_tt10d")
 textureIdleCombat = SubResource("SpriteFrames_57qmd")
 textureAttackCombat = SubResource("SpriteFrames_j06e5")
+textureProjectileCombat = ExtResource("5_j06e5")
 metadata/_custom_type_script = "uid://c6whe662n3iqs"

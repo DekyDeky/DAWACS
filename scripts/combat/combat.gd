@@ -14,6 +14,8 @@ extends Node
 
 @onready var MinigameLayer : CanvasLayer = $MinigameLayer
 @onready var attackMinigame : Resource = preload("res://scenes/minigames/attack_minigame.tscn")
+@onready var DodgeMinigame : Resource = preload("res://scenes/minigames/dodge_minigame.tscn")
+
 
 @onready var center : Vector2 = get_viewport().get_visible_rect().size / 2
 @onready var enemyDamage : Array[float]
@@ -43,10 +45,6 @@ func _ready() -> void:
 	
 	playerStats.get_node("HP").text = ("HP: " + str(playerCurrentHP) + "/" + str(GlobalPlayer.player_max_hp))
 	playerStats.get_node("Defense").text = ("Defense: " + str(playerCurrentDefense))
-	
-	print(center)
-	
-
 
 func _on_btn_attack_pressed() -> void:
 	$UI.hide()
@@ -63,5 +61,12 @@ func _on_btn_attack_pressed() -> void:
 	
 	if ( killedIt ):
 		print("Matouuuu")
-	
+
+
+func _on_btn_guard_pressed() -> void:
+	$UI.hide()
+	var newMinigame = DodgeMinigame.instantiate() as DefenseMinigame
+	MinigameLayer.add_child(newMinigame)
+	await newMinigame.minigameEnded
+	$UI.show()
 	

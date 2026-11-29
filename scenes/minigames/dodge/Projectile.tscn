@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://nmktj344hl81"]
+
+[ext_resource type="Script" uid="uid://dio0l0pewy4pm" path="res://scenes/minigames/dodge/projectile.gd" id="1_65r1r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65r1r"]
+
+[node name="Projectile" type="Node2D" unique_id=727961534 groups=["projectile"]]
+script = ExtResource("1_65r1r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=316600409]
+scale = Vector2(2, 2)
+
+[node name="Projectile" type="Area2D" parent="." unique_id=283715274 groups=["projectile"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile" unique_id=1636475280]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_65r1r")
