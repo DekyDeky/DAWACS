@@ -11,24 +11,40 @@ class_name Projectile
 
 @export var sprite_texture: Texture
 
+@export var axis : String = "y"
+@export var direction : int = 1
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sprite.texture = sprite_texture
 	adaptar_colisao()
-	pass # Replace with function body.
+	print(limit)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	position.y += 1 * speed * delta
-	sprite.rotate(delta)
 	
 	var coordenates = get_global_transform_with_canvas().origin
+	
+	if axis == "y":
+		position.y += direction * speed * delta
+		if(coordenates[1] >= limit):
+			queue_free()
+	elif axis == "x":
+		position.x += direction * speed * delta
+		if (direction >0 and coordenates[0] >= limit): 
+			queue_free()
+		elif (direction < 0 and coordenates[0] <= limit):
+			queue_free()
+	sprite.rotate(delta)
+	
+	
 	#print(get_global_transform_with_canvas().origin)
 	#print(coordenates[1])
 	
-	if (coordenates[1] >= limit):
-		queue_free()
+	#if axis == "y" and 
+		
+	
 
 	# 1. Posição do objeto na tela e retângulo do painel
 	var pos_tela: Vector2 = get_global_transform_with_canvas().origin
@@ -40,9 +56,12 @@ func _process(delta: float) -> void:
 	#var fora_cima: float = rect_painel.position.y - pos_tela.y + 75
 	#print(fora_cima)
 	var fora_baixo: float = pos_tela.y - rect_painel.end.y + 75
+	
+	var fora_esquerda : float = rect_painel.position.x - pos_tela.x + 75
+	var fora_direita : float = - pos_tela.x - rect_painel.end.x + 75
 
 	# Pega a maior distância para fora (se <= 0, ainda está dentro do painel)
-	var distancia_fora: float = max(0.0, 0.0 , 0.0, fora_baixo, 0.0)
+	var distancia_fora: float = max(0.0, 0.0, 0.0, fora_baixo, 0.0)
 
 	# 3. Converte a distância em transparência (1.0 = visível, 0.0 = invisível)
 	var alpha: float = 1.0 - clamp(distancia_fora / margem_fade, 0.0, 1.0)

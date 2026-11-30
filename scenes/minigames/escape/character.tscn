@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dfg042o1spmrm"]
+
+[ext_resource type="Script" uid="uid://br5h3blj1l46m" path="res://scenes/minigames/escape/character.gd" id="1_84xui"]
+[ext_resource type="Texture2D" uid="uid://cbc8m2wysc55c" path="res://sprites/player/walking.png" id="1_em3es"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qsvk"]
+atlas = ExtResource("1_em3es")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2dtu"]
+atlas = ExtResource("1_em3es")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qr8bs"]
+atlas = ExtResource("1_em3es")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkei1"]
+atlas = ExtResource("1_em3es")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8l1yr"]
+atlas = ExtResource("1_em3es")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4bwai"]
+atlas = ExtResource("1_em3es")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyvws"]
+atlas = ExtResource("1_em3es")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qsvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2dtu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qr8bs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkei1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8l1yr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4bwai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pyvws")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 25.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+
+[node name="Character" type="Node2D" unique_id=1791498394]
+scale = Vector2(2, 2)
+script = ExtResource("1_84xui")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1472894663]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+frame_progress = 0.33208093
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1467982650]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1848720637]
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

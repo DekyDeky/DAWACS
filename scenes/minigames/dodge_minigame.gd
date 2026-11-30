@@ -16,11 +16,12 @@ var limit_projectile : float
 var howManyProjectiles : int
 
 func _ready() -> void:
-	projectile_texture = preload("res://sprites/skeleton/bone.png")
+	#projectile_texture = preload("res://sprites/skeleton/bone.png")
 	panel = $Control/Panel
 	print(Heart.panel_limit)
 	panel_position = panel.position
 	limit_projectile = panel_position[1] + panel.size[1]
+	Heart.rotation_degrees += 180.0
 
 func _process(delta: float) -> void:
 	if(howManyProjectiles >= 10):

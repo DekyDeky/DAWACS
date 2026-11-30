@@ -2,26 +2,29 @@ extends Node2D
 class_name heart
 
 @onready var panel: Panel = get_parent()
-@onready var sprite_half_size: float = ($Sprite2D.texture.get_width() / 2) / 2
+@onready var collision : CollisionShape2D = $heart_area/heart_collision
+@onready var collision_size: float
 @onready var vp_size : Vector2 = get_viewport().get_visible_rect().size
 @export var speed: float = 300.0
 
 @onready var bulletObj : PackedScene = preload("res://scenes/minigames/dodge/bullet.tscn")
 
 @export var panel_limit : Array[float]
-
-var can_shoot: bool = true
+@export var can_shoot: bool = true
+@export var can_walk_y : bool = false
 
 func _ready() -> void:
-
-	panel_limit = [0 + sprite_half_size, panel.size[0] - sprite_half_size]
+	collision_size = collision.shape.get_rect().size.x
+	panel_limit = [0 + collision_size, panel.size[0] - collision_size]
+	$AnimatedSprite2D.play("default")
 	
 
 func _process(delta: float) -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
+	
 	# Move apenas no eixo horizontal (X)
 	position.x += direction * speed * delta
-	position.x = clamp(position.x, panel_limit[0]+sprite_half_size / 2, panel_limit[1])
+	position.x = clamp(position.x, panel_limit[0]+collision_size / 2, panel_limit[1])
 	#print(position)
 	#print(get_global_transform_with_canvas().origin)
 	

@@ -3,16 +3,38 @@
 [ext_resource type="Script" uid="uid://c6xxxpl4kx0pq" path="res://scripts/combat/minigames/dodge/heart.gd" id="1_ipi8n"]
 [ext_resource type="Texture2D" uid="uid://xooaqbgsbf3e" path="res://sprites/minigames/dodge/heart.png" id="1_xey81"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipi8n"]
+atlas = ExtResource("1_xey81")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0td0"]
+atlas = ExtResource("1_xey81")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipi8n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0td0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 5.414794
 
 [node name="Heart" type="Node2D" unique_id=1769193023]
 script = ExtResource("1_ipi8n")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=190591190]
-rotation = 3.1415927
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_xey81")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1639965107]
+scale = Vector2(1.75, 1.75)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+frame_progress = 0.16782896
 
 [node name="heart_area" type="Area2D" parent="." unique_id=610433600]
 

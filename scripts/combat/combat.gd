@@ -15,6 +15,7 @@ extends Node
 @onready var MinigameLayer : CanvasLayer = $MinigameLayer
 @onready var attackMinigame : Resource = preload("res://scenes/minigames/attack_minigame.tscn")
 @onready var DodgeMinigame : Resource = preload("res://scenes/minigames/dodge_minigame.tscn")
+@onready var RunMinigame : Resource = preload("res://scenes/minigames/escape_minigame.tscn")
 
 
 @onready var center : Vector2 = get_viewport().get_visible_rect().size / 2
@@ -66,7 +67,19 @@ func _on_btn_attack_pressed() -> void:
 func _on_btn_guard_pressed() -> void:
 	$UI.hide()
 	var newMinigame = DodgeMinigame.instantiate() as DefenseMinigame
+	newMinigame.projectile_texture = encounter.textureProjectileCombat
 	MinigameLayer.add_child(newMinigame)
 	await newMinigame.minigameEnded
 	$UI.show()
+	
+
+
+func _on_btn_run_pressed() -> void:
+	$UI.hide()
+	var newMinigame = RunMinigame.instantiate() as EscapeMinigame
+	newMinigame.projectile_texture = encounter.textureProjectileCombat
+	MinigameLayer.add_child(newMinigame)
+	await newMinigame.minigameEnded
+	$UI.show()
+	
 	
