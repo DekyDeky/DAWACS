@@ -6,6 +6,7 @@ class_name heart
 @onready var collision_size: float
 @onready var vp_size : Vector2 = get_viewport().get_visible_rect().size
 @export var speed: float = 300.0
+@export var time_to_shoot : float = 0.5
 
 @onready var bulletObj : PackedScene = preload("res://scenes/minigames/dodge/bullet.tscn")
 
@@ -39,7 +40,7 @@ func _input(event):
 		newBullet.panel = panel 
 		add_sibling(newBullet)
 		
-		await get_tree().create_timer(1.0).timeout
+		await get_tree().create_timer(time_to_shoot).timeout
 		can_shoot = true
 	
 

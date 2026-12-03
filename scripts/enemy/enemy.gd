@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name enemy
 
 @onready var player_node: CharacterBody2D = get_tree().get_first_node_in_group("player")
 @onready var animated_sprite: AnimatedSprite2D = %sprite
@@ -55,10 +56,14 @@ func _on_sprite_animation_finished() -> void:
 
 func enterCombat(playerHaveAdvantage : bool):
 	GlobalCombat.encounter = resource
+	GlobalCombat.enemy_world = self
 	
 	if(playerHaveAdvantage):
 		GlobalCombat.playerHaveAdvantage = true
 		
-	get_tree().change_scene_to_file("res://scenes/combat.tscn")
+	var world = get_tree().get_first_node_in_group("world")
+	world.enterCombat()
+
+	#get_tree().change_scene_to_file("res://scenes/combat.tscn")
 	
 		

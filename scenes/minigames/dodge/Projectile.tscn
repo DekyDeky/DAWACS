@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://nmktj344hl81"]
 
-[ext_resource type="Script" uid="uid://dio0l0pewy4pm" path="res://scenes/minigames/dodge/projectile.gd" id="1_65r1r"]
+[ext_resource type="Script" uid="uid://dio0l0pewy4pm" path="res://scripts/combat/minigames/dodge/projectile.gd" id="1_65r1r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65r1r"]
 

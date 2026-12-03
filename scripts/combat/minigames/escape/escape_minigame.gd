@@ -17,7 +17,7 @@ var x_weights = PackedFloat32Array([1, 1])
 
 var howManyProjectiles : int = 0
 
-signal minigameEnded
+signal minigameEnded(win: bool)
 var minigameEnd : bool = false
 
 func _ready() -> void:
@@ -25,14 +25,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if(howManyProjectiles >= 20):
-		GlobalCombat.escaped = true
 		minigameEnd = true
-		
-	if(minigameEnd):
 		timer.stop()
-		await get_tree().create_timer(2.0).timeout
-		minigameEnded.emit()	
-		queue_free()
+
+	if obstacles_container.get_child_count() == 0 and minigameEnd:
+		endMinigame(true)
+		
 
 
 func _on_spawn_objects_timer_timeout() -> void:
@@ -64,7 +62,9 @@ func _on_spawn_objects_timer_timeout() -> void:
 	howManyProjectiles += 1
 	
 func failed() -> void:
-	print("Barbaridade")
-	GlobalCombat.escaped = false
-	minigameEnd = true
+	endMinigame(false)
 	
+func endMinigame(win : bool) -> void:
+	await get_tree().create_timer(2.0).timeout
+	minigameEnded.emit(win)	
+	queue_free()

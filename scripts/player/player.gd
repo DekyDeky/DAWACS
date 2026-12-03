@@ -58,3 +58,4 @@ func atacar() -> void:
 func _on_sprite_frame_changed() -> void:
 	if(character_sprites.animation == "attacking") and character_sprites.frame == 3:
 		atacar()
+		

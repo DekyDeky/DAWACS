@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dfg042o1spmrm"]
 
-[ext_resource type="Script" uid="uid://br5h3blj1l46m" path="res://scenes/minigames/escape/character.gd" id="1_84xui"]
+[ext_resource type="Script" uid="uid://br5h3blj1l46m" path="res://scripts/combat/minigames/escape/character.gd" id="1_84xui"]
 [ext_resource type="Texture2D" uid="uid://cbc8m2wysc55c" path="res://sprites/player/walking.png" id="1_em3es"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5qsvk"]

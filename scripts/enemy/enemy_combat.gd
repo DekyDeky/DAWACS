@@ -21,7 +21,7 @@ func _ready() -> void:
 		state.characterNode = $"."
 		state.characterResource = load("res://resources/enemy_placeholder.tres")
 		
-	active_state = states["attack"]
+	active_state = states["idle"]
 	active_state.enter()
 	
 	var enemyTexture = animated_sprite.sprite_frames.get_frame_texture(
@@ -39,6 +39,7 @@ func _ready() -> void:
 	
 func switch_state(state_name: String) -> void:
 	active_state = states[state_name]
+	active_state.enter()
 
 func _physics_process(delta: float) -> void:
 	active_state.physics_update(delta)
@@ -62,4 +63,4 @@ func showLabel(damage: float) -> void:
 	var newMultiplierLabel = multiplierLabel.instantiate() as Label
 	newMultiplierLabel.text = (str(damage))
 	newMultiplierLabel.global_position = global_position + Vector2(625, 248)
-	get_tree().current_scene.call_deferred("add_child", newMultiplierLabel)
+	self.get_parent().call_deferred("add_child", newMultiplierLabel)

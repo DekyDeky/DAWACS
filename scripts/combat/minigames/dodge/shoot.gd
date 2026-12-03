@@ -44,10 +44,10 @@ func _process(delta: float) -> void:
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if (area.is_in_group("projectile")):
-		GlobalCombat.defenseIncrease += 0.1
+		GlobalCombat.defenseIncrease += 0.175
 		area.get_parent().queue_free()
 		queue_free()
 		var newMultiplierLabel = multiplierLabel.instantiate() as Label
 		newMultiplierLabel.text = ("+ " + str(GlobalCombat.defenseIncrease))
 		newMultiplierLabel.global_position = global_position + Vector2(13, -62)
-		get_tree().current_scene.call_deferred("add_child", newMultiplierLabel)
+		self.get_parent().call_deferred("add_child", newMultiplierLabel)

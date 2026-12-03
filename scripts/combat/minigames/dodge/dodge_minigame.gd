@@ -34,6 +34,9 @@ func _on_create_objects_timer_timeout() -> void:
 	print("TOMA")
 	var rng = RandomNumberGenerator.new()
 	
+	var speed = rng.randf_range(50.0, 150.0)
+	print(speed)
+	
 	print(Heart.panel_limit)
 	var x = randf_range(Heart.panel_limit[0]+100, Heart.panel_limit[1])
 	
@@ -42,6 +45,7 @@ func _on_create_objects_timer_timeout() -> void:
 	newProjectile.limit = limit_projectile
 	newProjectile.panel = panel
 	newProjectile.global_position = Vector2(x, panel_position[1]+50)
+	newProjectile.speed = speed
 	DangersContainer.add_child(newProjectile)
 	
 	howManyProjectiles += 1

@@ -1,7 +1,7 @@
 extends Node2D
 class_name Projectile
 
-@export var speed: float = 50
+@export var speed : float = 50.0
 @export var panel : Panel
 @export var limit : float
 @export var margem_fade: float = 50.0
@@ -14,6 +14,7 @@ class_name Projectile
 @export var axis : String = "y"
 @export var direction : int = 1
 
+var rng = RandomNumberGenerator.new()
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sprite.texture = sprite_texture

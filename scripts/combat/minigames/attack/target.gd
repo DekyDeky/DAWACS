@@ -29,7 +29,7 @@ func showLabel(multipler: float) -> void:
 	var newMultiplierLabel = multiplierLabel.instantiate() as Label
 	newMultiplierLabel.text = ("x " + str(multipler))
 	newMultiplierLabel.global_position = global_position + Vector2(13, -62)
-	get_tree().current_scene.call_deferred("add_child", newMultiplierLabel)
+	self.get_parent().call_deferred("add_child", newMultiplierLabel)
 	
 func _on_timer_timeout() -> void:
 	queue_free()

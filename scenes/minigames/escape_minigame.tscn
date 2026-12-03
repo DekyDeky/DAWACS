@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ur2pi7jt2tal"]
 
-[ext_resource type="Script" uid="uid://qttqqjtuae15" path="res://scenes/minigames/escape_minigame.gd" id="1_tmem6"]
+[ext_resource type="Script" uid="uid://qttqqjtuae15" path="res://scripts/combat/minigames/escape/escape_minigame.gd" id="1_tmem6"]
 [ext_resource type="PackedScene" uid="uid://dfg042o1spmrm" path="res://scenes/minigames/escape/character.tscn" id="2_8nhgu"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_g4v7s"]

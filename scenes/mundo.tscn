@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://c37pshnec3ijd"]
 
+[ext_resource type="Script" uid="uid://c5rsr1vtarqns" path="res://scripts/world/world.gd" id="1_0vka0"]
 [ext_resource type="PackedScene" uid="uid://dvtbdc8dto20x" path="res://objects/world/player.tscn" id="1_wqn8j"]
 [ext_resource type="PackedScene" uid="uid://dgts437dsw670" path="res://objects/world/enemy.tscn" id="2_a2ps7"]
 
-[node name="Mundo" type="Node2D" unique_id=1756250861]
+[node name="Mundo" type="Node2D" unique_id=1756250861 groups=["world"]]
+script = ExtResource("1_0vka0")
 
 [node name="player" parent="." unique_id=401533793 instance=ExtResource("1_wqn8j")]
 position = Vector2(363, 250)
 
 [node name="enemy" parent="." unique_id=823319220 instance=ExtResource("2_a2ps7")]
 position = Vector2(581, 246)
+
+[node name="CombatContainer" type="Node" parent="." unique_id=1106796355]
