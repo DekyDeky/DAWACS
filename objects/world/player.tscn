@@ -133,8 +133,10 @@ sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"attacking"
 frame = 3
 frame_progress = 1.0
+offset = Vector2(0, -13)
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=155877351]
+position = Vector2(0, -40)
 shape = SubResource("CapsuleShape2D_g4v7s")
 
 [node name="Attack" type="Area2D" parent="." unique_id=847751045]
@@ -143,7 +145,7 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack" unique_id=229487194]
-position = Vector2(33.75, -1)
+position = Vector2(33.75, -40)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [connection signal="animation_finished" from="sprite" to="." method="_on_sprite_animation_finished"]

@@ -1,10 +1,40 @@
-[gd_scene format=3 uid="uid://c37pshnec3ijd"]
+[gd_scene format=4 uid="uid://c37pshnec3ijd"]
 
 [ext_resource type="Script" uid="uid://c5rsr1vtarqns" path="res://scripts/world/world.gd" id="1_0vka0"]
 [ext_resource type="PackedScene" uid="uid://dvtbdc8dto20x" path="res://objects/world/player.tscn" id="1_wqn8j"]
 [ext_resource type="PackedScene" uid="uid://dgts437dsw670" path="res://objects/world/enemy.tscn" id="2_a2ps7"]
+[ext_resource type="Texture2D" uid="uid://b5c1aa5f5aqhb" path="res://sprites/scenario/walls.png" id="4_yi5ae"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vwj67"]
+texture = ExtResource("4_yi5ae")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/y_sort_origin = 1
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/y_sort_origin = 1
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_bxygo"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_vwj67")
 
 [node name="Mundo" type="Node2D" unique_id=1756250861 groups=["world"]]
+y_sort_enabled = true
 script = ExtResource("1_0vka0")
 
 [node name="player" parent="." unique_id=401533793 instance=ExtResource("1_wqn8j")]
@@ -14,3 +44,10 @@ position = Vector2(363, 250)
 position = Vector2(581, 246)
 
 [node name="CombatContainer" type="Node" parent="." unique_id=1106796355]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=251053611]
+y_sort_enabled = true
+position = Vector2(113, 54)
+scale = Vector2(2.5, 2.5)
+tile_map_data = PackedByteArray("AAABAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAASAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAWAAAAAAADAAAAAAAWAAIAAAAFAAAAAAAWAAQAAAAFAAAAAAAWAAYAAAAFAAAAAAAWAAgAAAAFAAAAAAAWAAoAAAAFAAAAAAAWAAwAAAABAAAAAAAUAAwAAAAAAAAAAAASAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAAOAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAAKAAwAAAAAAAAAAAAIAAwAAAAAAAAAAAAGAAwAAAAAAAAAAAAEAAwAAAAAAAAAAAACAAwAAAAAAAAAAAD//wAAAAAEAAAAAAD//wIAAAAFAAAAAAD//wQAAAAFAAAAAAD//wYAAAAFAAAAAAD//wgAAAAFAAAAAAD//woAAAAFAAAAAAD//wwAAAACAAAAAAABAAwAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_bxygo")
