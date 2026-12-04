@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d02wvn2mnj2qv"]
 
 [ext_resource type="Script" uid="uid://csn35fwi06gu0" path="res://scripts/enemy/enemy_combat.gd" id="1_m2myu"]
-[ext_resource type="Resource" uid="uid://baeggh21rm3bc" path="res://resources/enemy_placeholder.tres" id="2_ki3oe"]
+[ext_resource type="Resource" uid="uid://baeggh21rm3bc" path="res://resources/skeleton.tres" id="2_ki3oe"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
 animations = []

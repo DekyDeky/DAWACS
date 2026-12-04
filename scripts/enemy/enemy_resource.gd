@@ -17,3 +17,6 @@ extends Resource
 @export var textureAttackCombat: SpriteFrames
 @export var textureHabilityCombat: SpriteFrames
 @export var textureProjectileCombat: Texture
+
+@export_group("drops")
+@export var drops : Array[String]

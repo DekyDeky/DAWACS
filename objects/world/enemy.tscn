@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dgts437dsw670"]
 
 [ext_resource type="Script" uid="uid://b3aptsms5rxl4" path="res://scripts/enemy/enemy.gd" id="1_gwbwg"]
-[ext_resource type="Resource" uid="uid://baeggh21rm3bc" path="res://resources/enemy_placeholder.tres" id="2_d83f0"]
+[ext_resource type="Resource" uid="uid://baeggh21rm3bc" path="res://resources/skeleton.tres" id="2_d83f0"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
 radius = 21.0

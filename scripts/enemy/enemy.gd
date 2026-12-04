@@ -20,8 +20,6 @@ func _ready() -> void:
 		state.character = self
 	active_state = states["idle"]
 	active_state.enter()
-	
-	animated_sprite.frame_changed.connect(_on_animated_sprite_2d_frame_changed)
 
 	
 func switch_state(state_name: String) -> void:
@@ -44,14 +42,12 @@ func _on_exit_area_body_exited(body: Node2D) -> void:
 	print("Cadê?")
 	if body == player_node:
 		active_state.switch("idle")
-
-func _on_animated_sprite_2d_frame_changed():
-	if animated_sprite.sprite_frames == resource.textureAttack and animated_sprite.frame == 5:
-		if $Ataque.get_overlapping_bodies().has(player_node):
-			enterCombat(false)
 			
 func _on_sprite_animation_finished() -> void:
 	if animated_sprite.sprite_frames == resource.textureAttack:
+		if $Ataque.get_overlapping_bodies().has(player_node):
+			enterCombat(false)
+			await get_tree().create_timer(2.0).timeout
 		active_state.switch("chasing")
 
 func enterCombat(playerHaveAdvantage : bool):

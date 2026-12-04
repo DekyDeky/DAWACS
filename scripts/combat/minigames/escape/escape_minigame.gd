@@ -62,6 +62,7 @@ func _on_spawn_objects_timer_timeout() -> void:
 	howManyProjectiles += 1
 	
 func failed() -> void:
+	timer.stop()
 	endMinigame(false)
 	
 func endMinigame(win : bool) -> void:

@@ -22,6 +22,8 @@ extends Node
 
 var enemy : EnemyCombat
 
+var triedToEscape : bool = false
+
 var rng = RandomNumberGenerator.new()
 
 var finishCombat : bool = false
@@ -29,6 +31,7 @@ var finishCombat : bool = false
 signal finished
 
 func _ready() -> void:
+	print("PAPOEP")
 	encounter = GlobalCombat.encounter
 	enemyDamage = encounter.damage
 	
@@ -69,6 +72,8 @@ func _on_btn_attack_pressed() -> void:
 	if ( killedIt ):
 		GlobalCombat.actual_state = GlobalCombat.state.win
 		finishCombat = true
+		
+	enemy_turn()
 
 func _on_btn_guard_pressed() -> void:
 	$UI.hide()
@@ -88,7 +93,10 @@ func _on_btn_run_pressed() -> void:
 	if (escaped):
 		GlobalCombat.actual_state = GlobalCombat.state.escaped
 		finishCombat = true
+	else:
+		triedToEscape = true
 	$UI.show()
+	enemy_turn()
 	
 func enemy_turn() -> void:
 	defineAllButtons(true)
@@ -109,9 +117,12 @@ func player_take_damage(damage) -> void:
 	
 func calc_damage(damage) -> float:
 	var variation = rng.randf_range(0.9, 1.1)
+	if triedToEscape:
+		variation = 1.1
+		triedToEscape = false
 	var finalDefense = playerCurrentDefense * GlobalCombat.defenseIncrease
 	var base_damage = damage - finalDefense
-	GlobalCombat.defenseIncrease = 0.0
+	GlobalCombat.defenseIncrease = 1.0
 	return max(1, round(base_damage * variation))
 	
 func defineAllButtons(disabled : bool) -> void:

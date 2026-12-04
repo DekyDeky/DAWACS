@@ -19,10 +19,10 @@ func _ready() -> void:
 
 	for state in states.values():
 		state.characterNode = $"."
-		state.characterResource = load("res://resources/enemy_placeholder.tres")
+		state.characterResource = GlobalCombat.encounter
 		
 	active_state = states["idle"]
-	active_state.enter()
+	await active_state.enter()
 	
 	var enemyTexture = animated_sprite.sprite_frames.get_frame_texture(
 		$AnimatedSprite2D.animation, 

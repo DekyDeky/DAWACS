@@ -8,6 +8,6 @@ var playerHaveAdvantage : bool = false
 
 
 var attackMultiplier : float = 0.0
-var defenseIncrease: float = 0.0
+var defenseIncrease: float = 1.0
 
 var actual_state : state = state.outside
