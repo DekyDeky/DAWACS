@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c6whe662n3iqs" path="res://scripts/enemy/enemy_resource.gd" id="1_5bmpc"]
 [ext_resource type="Texture2D" uid="uid://bxkvtcy6eo6q7" path="res://sprites/skeleton/skeleton_punch.png" id="2_nieyk"]
 [ext_resource type="Texture2D" uid="uid://n5qnehbsm72t" path="res://sprites/skeleton/skeleton_idle.png" id="3_4p0dj"]
+[ext_resource type="Texture2D" uid="uid://cob8lc165vj4u" path="res://sprites/skeleton/skeleton_hurt.png" id="3_nieyk"]
 [ext_resource type="Texture2D" uid="uid://0ta1iwyqwlqu" path="res://sprites/skeleton/skeleton_walking.png" id="4_5ix22"]
 [ext_resource type="Texture2D" uid="uid://b3q8q4ldon0ue" path="res://sprites/skeleton/bone.png" id="5_sa080"]
 
@@ -90,6 +91,36 @@ animations = [{
 "loop": 0,
 "name": &"attacking",
 "speed": 15.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4p0dj"]
+atlas = ExtResource("3_nieyk")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yi5ae"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4p0dj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nieyk"]
+atlas = ExtResource("3_nieyk")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vwj67"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nieyk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e3w2p"]
@@ -238,10 +269,13 @@ animations = [{
 [resource]
 script = ExtResource("1_5bmpc")
 name = "Inimigo"
+damage = Array[float]([1.0, 3.0])
 textureIdle = SubResource("SpriteFrames_1hw5a")
 textureMovement = SubResource("SpriteFrames_0yss8")
 textureAttack = SubResource("SpriteFrames_tt10d")
+textureHurt = SubResource("SpriteFrames_yi5ae")
 textureIdleCombat = SubResource("SpriteFrames_57qmd")
 textureAttackCombat = SubResource("SpriteFrames_j06e5")
 textureProjectileCombat = ExtResource("5_sa080")
+textureHurtCombat = SubResource("SpriteFrames_vwj67")
 metadata/_custom_type_script = "uid://c6whe662n3iqs"

@@ -15,6 +15,7 @@ func _ready() -> void:
 	states["idle"] = StateIdle.new()
 	states["chasing"] = StateChasing.new()
 	states["attacking"] = StateAttacking.new()
+	states["hurt"] = StateHurt.new()
 	
 	for state in states.values():
 		state.character = self
@@ -55,10 +56,11 @@ func enterCombat(playerHaveAdvantage : bool):
 	GlobalCombat.enemy_world = self
 	
 	if(playerHaveAdvantage):
+		active_state.switch("hurt")
 		GlobalCombat.playerHaveAdvantage = true
 		
 	var world = get_tree().get_first_node_in_group("world")
-	world.enterCombat()
+	world.enterCombat(playerHaveAdvantage)
 
 	#get_tree().change_scene_to_file("res://scenes/combat.tscn")
 	

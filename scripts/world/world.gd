@@ -9,11 +9,12 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-func enterCombat() -> void:
+func enterCombat(playerAdvantage: bool) -> void:
 	print("Entrando em combate...")
+	get_tree().paused = true
+	await get_tree().create_timer(1.0).timeout
 	var newCombatScene = CombatScene.instantiate()
 	CombatContainer.add_child(newCombatScene)
-	get_tree().paused = true
 	PhysicsServer2D.set_active(true)
 	await newCombatScene.finished
 	

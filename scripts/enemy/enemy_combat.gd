@@ -16,6 +16,7 @@ var active_state: StateWorld
 func _ready() -> void:	
 	states["idle"] = StateCombatIdle.new()
 	states["attack"] = StateCombatAttacking.new()
+	states["hurt"] = StateCombatHurt.new()
 
 	for state in states.values():
 		state.characterNode = $"."

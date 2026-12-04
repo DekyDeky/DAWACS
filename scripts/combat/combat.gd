@@ -1,7 +1,5 @@
 extends Node
 
-@onready var teste : EnemyResource = load("res://resources/enemy_placeholder.tres")
-
 @onready var world : Node2D = $World
 
 @onready var encounter : EnemyResource
@@ -67,11 +65,15 @@ func _on_btn_attack_pressed() -> void:
 	var killedIt = enemy.reduceHP(damage)
 	enemy.showLabel(damage)
 	
+	enemy.switch_state("hurt")
+	await enemy.animated_sprite.animation_changed
+	
 	GlobalCombat.attackMultiplier = 0.0
 	
 	if ( killedIt ):
 		GlobalCombat.actual_state = GlobalCombat.state.win
 		finishCombat = true
+		return
 		
 	enemy_turn()
 

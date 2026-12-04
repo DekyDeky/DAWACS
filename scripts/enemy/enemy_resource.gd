@@ -11,12 +11,14 @@ extends Resource
 @export var textureIdle: SpriteFrames
 @export var textureMovement: SpriteFrames
 @export var textureAttack: SpriteFrames
+@export var textureHurt: SpriteFrames
 
 @export_group("animationsCombat")
 @export var textureIdleCombat: SpriteFrames
 @export var textureAttackCombat: SpriteFrames
 @export var textureHabilityCombat: SpriteFrames
 @export var textureProjectileCombat: Texture
+@export var textureHurtCombat: SpriteFrames
 
 @export_group("drops")
 @export var drops : Array[String]
