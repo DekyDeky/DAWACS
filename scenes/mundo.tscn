@@ -30,6 +30,12 @@ texture_region_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_vwj67")
 
+[sub_resource type="Curve2D" id="Curve2D_yi5ae"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 897, 161, 0, 0, 0, 0, 896, 469, 0, 0, 0, 0, 240, 474)
+}
+point_count = 3
+
 [node name="Mundo" type="Node2D" unique_id=1756250861 groups=["world"]]
 y_sort_enabled = true
 script = ExtResource("1_0vka0")
@@ -37,8 +43,9 @@ script = ExtResource("1_0vka0")
 [node name="player" parent="." unique_id=401533793 instance=ExtResource("1_wqn8j")]
 position = Vector2(363, 250)
 
-[node name="enemy" parent="." unique_id=823319220 instance=ExtResource("2_a2ps7")]
-position = Vector2(581, 246)
+[node name="enemy" parent="." unique_id=823319220 node_paths=PackedStringArray("path") instance=ExtResource("2_a2ps7")]
+position = Vector2(771, 164)
+path = NodePath("../Patrol_1")
 
 [node name="CombatContainer" type="Node" parent="." unique_id=1106796355]
 
@@ -48,3 +55,6 @@ position = Vector2(113, 54)
 scale = Vector2(2.5, 2.5)
 tile_map_data = PackedByteArray("AAABAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAASAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAWAAAAAAADAAAAAAAWAAIAAAAFAAAAAAAWAAQAAAAFAAAAAAAWAAYAAAAFAAAAAAAWAAgAAAAFAAAAAAAWAAoAAAAFAAAAAAAWAAwAAAABAAAAAAAUAAwAAAAAAAAAAAASAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAAOAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAAKAAwAAAAAAAAAAAAIAAwAAAAAAAAAAAAGAAwAAAAAAAAAAAAEAAwAAAAAAAAAAAACAAwAAAAAAAAAAAD//wAAAAAEAAAAAAD//wIAAAAFAAAAAAD//wQAAAAFAAAAAAD//wYAAAAFAAAAAAD//wgAAAAFAAAAAAD//woAAAAFAAAAAAD//wwAAAACAAAAAAABAAwAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_bxygo")
+
+[node name="Patrol_1" type="Path2D" parent="." unique_id=107658365]
+curve = SubResource("Curve2D_yi5ae")

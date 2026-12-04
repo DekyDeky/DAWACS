@@ -6,6 +6,7 @@ extends Resource
 @export var speed: float = 300.0
 @export var damage : Array[float] = [2.0, 5.0]
 @export var damage_weight : float = 1
+@export var can_patrol : bool = true
 
 @export_group("animationsWorld")
 @export var textureIdle: SpriteFrames

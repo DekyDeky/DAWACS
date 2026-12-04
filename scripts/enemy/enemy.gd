@@ -8,6 +8,10 @@ class_name enemy
 
 @export var resource: EnemyResource
 
+@export var path : Path2D
+
+var nextPosition : Vector2
+
 var states: Dictionary = {}
 var active_state: StateWorld
 
@@ -16,10 +20,18 @@ func _ready() -> void:
 	states["chasing"] = StateChasing.new()
 	states["attacking"] = StateAttacking.new()
 	states["hurt"] = StateHurt.new()
+	states["patrol"] = StatePatrol.new()
 	
 	for state in states.values():
 		state.character = self
-	active_state = states["idle"]
+		state.characterResource = resource
+		
+	
+	if(resource.can_patrol):
+		active_state = states["patrol"]
+	else:
+		active_state = states["idle"]
+	
 	active_state.enter()
 
 	
@@ -35,14 +47,18 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		active_state.switch("attacking")
 
 func _on_enter_area_body_entered(body: Node2D) -> void:
-	print("Te vi!")
 	if body == player_node:
 		active_state.switch("chasing")
 
 func _on_exit_area_body_exited(body: Node2D) -> void:
 	print("Cadê?")
 	if body == player_node:
-		active_state.switch("idle")
+		if (resource.can_patrol):
+			active_state.switch("idle")
+			await get_tree().create_timer(1.0).timeout
+			active_state.switch("patrol")
+		else: 
+			active_state.switch("idle")
 			
 func _on_sprite_animation_finished() -> void:
 	if animated_sprite.sprite_frames == resource.textureAttack:
