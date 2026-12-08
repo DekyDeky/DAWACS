@@ -3,12 +3,18 @@ extends Node2D
 var multiplierLabel : Resource = preload("res://scenes/minigames/multiplier.tscn")
 var acertouCentro : bool = false
 
+@onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
+
+func _ready() -> void:
+	sprite.play("default")
+
 func _on_target_collision_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("ui_mouse_fire"):
 		print("Clicou")
-		await get_tree().process_frame
-		hitTarget()
 		showLabel(GlobalCombat.attackMultiplier)
+		hitTarget()
+		sprite.play("breaking")
+		await sprite.animation_finished
 		queue_free()
 		
 

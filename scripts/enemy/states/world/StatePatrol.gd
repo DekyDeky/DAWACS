@@ -19,7 +19,7 @@ func physics_update(delta: float) -> void:
 		nextPosition = _get_next_point()
 		
 	var direction = character.global_position.direction_to(nextPosition)
-	character.velocity = direction * (characterResource.speed - 100.0)
+	character.velocity = direction * (characterResource.speed - 200.0)
 	
 	if direction.x < 0: character.animated_sprite.flip_h = false
 	elif direction.x > 0: character.animated_sprite.flip_h = true

@@ -1,0 +1,47 @@
+[gd_scene format=4 uid="uid://bqiv1xl5k667f"]
+
+[ext_resource type="PackedScene" uid="uid://dvtbdc8dto20x" path="res://objects/world/player.tscn" id="1_pafuv"]
+[ext_resource type="Texture2D" uid="uid://b5c1aa5f5aqhb" path="res://sprites/scenario/walls.png" id="2_6qhtq"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vwj67"]
+texture = ExtResource("2_6qhtq")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/y_sort_origin = 1
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/y_sort_origin = 1
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/y_sort_origin = 64
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/y_sort_origin = 64
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0 = 0
+5:0/0/y_sort_origin = 64
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0 = 0
+7:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+8:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_bxygo"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_vwj67")
+
+[node name="Node2D" type="Node2D" unique_id=2066077542]
+
+[node name="player" parent="." unique_id=401533793 instance=ExtResource("1_pafuv")]
+position = Vector2(363, 250)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=972705732]
+y_sort_enabled = true
+position = Vector2(113, 54)
+scale = Vector2(2.5, 2.5)
+tile_map_data = PackedByteArray("AAD+/w0AAAACAAAAAAD+/wsAAAAFAAAAAAD+/wkAAAAFAAAAAAD+/wcAAAAFAAAAAAD+/wUAAAAFAAAAAAD+/wMAAAAFAAAAAAD+/wEAAAAFAAAAAAD+/wAAAAAEAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAASAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAWAAAAAAAAAAAAAAAYAAAAAAADAAAAAAAYAAIAAAAFAAAAAAAYAAoAAAAFAAAAAAAAAA0AAAAAAAAAAAACAA0AAAAAAAAAAAAEAA0AAAAAAAAAAAAGAA0AAAAAAAAAAAAIAA0AAAAAAAAAAAAKAA0AAAAAAAAAAAAMAA0AAAAAAAAAAAAOAA0AAAAAAAAAAAAQAA0AAAAAAAAAAAASAA0AAAAAAAAAAAAUAA0AAAAAAAAAAAAWAA0AAAAAAAAAAAAYAA0AAAABAAAAAAAYAAsAAAAFAAAAAAA=")
+tile_set = SubResource("TileSet_bxygo")

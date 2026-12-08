@@ -8,12 +8,56 @@ radius = 67.00746
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_4puyr"]
+atlas = ExtResource("1_1mr85")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdh0v"]
+atlas = ExtResource("1_1mr85")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d38ft"]
+atlas = ExtResource("1_1mr85")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hbhv"]
+atlas = ExtResource("1_1mr85")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kh6o0"]
+atlas = ExtResource("1_1mr85")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bxygo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4puyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdh0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d38ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hbhv")
+}],
+"loop": 0,
+"name": &"breaking",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kh6o0")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
 [node name="target" type="Node2D" unique_id=1524743154]
 script = ExtResource("1_4puyr")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2102965621]
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_1mr85")
 
 [node name="TargetCollision" type="Area2D" parent="." unique_id=131426242]
 
@@ -29,6 +73,11 @@ shape = SubResource("CircleShape2D_57qmd")
 wait_time = 1.5
 one_shot = true
 autostart = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2071999332]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_bxygo")
+animation = &"breaking"
 
 [connection signal="input_event" from="TargetCollision" to="." method="_on_target_collision_input_event"]
 [connection signal="input_event" from="CenterCollision" to="." method="_on_center_collision_input_event"]

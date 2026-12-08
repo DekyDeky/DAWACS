@@ -9,6 +9,8 @@ class_name enemy
 @export var resource: EnemyResource
 
 @export var path : Path2D
+@export var can_patrol : bool
+@export var flip_h : bool
 
 var nextPosition : Vector2
 
@@ -26,8 +28,12 @@ func _ready() -> void:
 		state.character = self
 		state.characterResource = resource
 		
+	if(flip_h):
+		animated_sprite.flip_h = false
+		visao.rotation_degrees = 180.0
+		attack.rotation_degrees = 180.0
 	
-	if(resource.can_patrol):
+	if(can_patrol):
 		active_state = states["patrol"]
 	else:
 		active_state = states["idle"]
@@ -53,7 +59,7 @@ func _on_enter_area_body_entered(body: Node2D) -> void:
 func _on_exit_area_body_exited(body: Node2D) -> void:
 	print("Cadê?")
 	if body == player_node:
-		if (resource.can_patrol):
+		if (can_patrol):
 			active_state.switch("idle")
 			await get_tree().create_timer(1.0).timeout
 			active_state.switch("patrol")

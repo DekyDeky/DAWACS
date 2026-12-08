@@ -1,13 +1,10 @@
-extends Node2D
+extends Node
 
 @onready var CombatContainer : Node = $CombatContainer
 @onready var CombatScene : PackedScene = preload("res://scenes/combat.tscn")
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	CombatContainer.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
-	pass # Replace with function body.
-
 
 func enterCombat(playerAdvantage: bool) -> void:
 	print("Entrando em combate...")

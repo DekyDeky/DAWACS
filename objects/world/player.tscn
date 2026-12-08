@@ -140,12 +140,12 @@ position = Vector2(0, -40)
 shape = SubResource("CapsuleShape2D_g4v7s")
 
 [node name="Attack" type="Area2D" parent="." unique_id=847751045]
-position = Vector2(-5, 0)
+position = Vector2(10, -40)
 collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack" unique_id=229487194]
-position = Vector2(33.75, -40)
+position = Vector2(50, 0)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [connection signal="animation_finished" from="sprite" to="." method="_on_sprite_animation_finished"]
