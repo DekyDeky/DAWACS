@@ -28,4 +28,3 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("projectile"):
 		failed.emit()
 		get_tree().call_group("projectile", "queue_free")
-		print("FUDEU DE VEZ")

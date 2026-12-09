@@ -10,7 +10,6 @@ func _ready() -> void:
 
 func _on_target_collision_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("ui_mouse_fire"):
-		print("Clicou")
 		showLabel(GlobalCombat.attackMultiplier)
 		hitTarget()
 		sprite.play("breaking")

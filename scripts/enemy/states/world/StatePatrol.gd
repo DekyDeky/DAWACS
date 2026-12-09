@@ -49,8 +49,6 @@ func _get_next_point():
 	if index >= character.path.curve.point_count:
 		index = 0
 		
-	print(index)
-		
 	return character.path.curve.get_point_position(index)
 	
 func _get_current_point_index(point: Vector2):

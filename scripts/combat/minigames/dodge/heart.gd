@@ -32,7 +32,6 @@ func _process(delta: float) -> void:
 func _input(event):
 	if event.is_action_pressed("ui_shoot") and can_shoot:
 		can_shoot = false
-		print("Apertando")
 		var selfPosition = get_global_transform_with_canvas().origin
 		var newBullet = bulletObj.instantiate()
 		newBullet.limit = (vp_size[1] - panel.size[1]) / 2

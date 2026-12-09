@@ -18,7 +18,6 @@ var howManyProjectiles : int
 func _ready() -> void:
 	#projectile_texture = preload("res://sprites/skeleton/bone.png")
 	panel = $Control/Panel
-	print(Heart.panel_limit)
 	panel_position = panel.position
 	limit_projectile = panel_position[1] + panel.size[1]
 	Heart.rotation_degrees += 180.0
@@ -31,13 +30,9 @@ func _process(delta: float) -> void:
 			queue_free()
 
 func _on_create_objects_timer_timeout() -> void:
-	print("TOMA")
 	var rng = RandomNumberGenerator.new()
 	
 	var speed = rng.randf_range(50.0, 150.0)
-	print(speed)
-	
-	print(Heart.panel_limit)
 	var x = randf_range(Heart.panel_limit[0]+100, Heart.panel_limit[1])
 	
 	var newProjectile = projectile.instantiate()

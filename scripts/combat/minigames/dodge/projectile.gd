@@ -19,7 +19,6 @@ var rng = RandomNumberGenerator.new()
 func _ready() -> void:
 	sprite.texture = sprite_texture
 	adaptar_colisao()
-	print(limit)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
