@@ -10,23 +10,21 @@ _data = {
 }
 point_count = 5
 
-[node name="Node2D" unique_id=2066077542 instance=ExtResource("1_pgnie")]
+[node name="second_room" unique_id=2066077542 instance=ExtResource("1_pgnie")]
+room_name = "second_room"
 
-[node name="player" parent="." index="0" unique_id=401533793]
-position = Vector2(141, 365)
-
-[node name="TileMapLayer" parent="." index="1" unique_id=972705732]
+[node name="TileMapLayer" parent="." index="0" unique_id=972705732]
 tile_map_data = PackedByteArray("AAD+/w0AAAACAAAAAAD+/wsAAAAFAAAAAAD+/wkAAAALAAAAAAD+/wEAAAAFAAAAAAD+/wAAAAAEAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAASAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAWAAAAAAAAAAAAAAAYAAAAAAADAAAAAAAYAAIAAAAFAAAAAAAYAAoAAAAFAAAAAAAAAA0AAAAAAAAAAAACAA0AAAAAAAAAAAAEAA0AAAAAAAAAAAAGAA0AAAAAAAAAAAAIAA0AAAAAAAAAAAAKAA0AAAAAAAAAAAAMAA0AAAAAAAAAAAAOAA0AAAAAAAAAAAAQAA0AAAAAAAAAAAASAA0AAAAAAAAAAAAUAA0AAAAAAAAAAAAWAA0AAAAAAAAAAAAYAA0AAAABAAAAAAAYAAsAAAAFAAAAAAD+/wQAAAAIAAAAAAD+/wIAAAAFAAAAAAAYAAQAAAAIAAAAAAAYAAkAAAALAAAAAAALAAAAAAAHAAAAAAALAAIAAAAFAAAAAAALAAQAAAAIAAAAAAAJAAAAAAAAAAAAAAANAAAAAAAAAAAAAAA=")
+
+[node name="enemy" parent="Enemies" parent_id_path=PackedInt32Array(1211612387) index="0" unique_id=823319220 node_paths=PackedStringArray("path") instance=ExtResource("3_ofpqt")]
+position = Vector2(909, 238)
+path = NodePath("../../Path2D")
+can_patrol = true
 
 [node name="Exit" parent="." index="2" unique_id=1888452330 instance=ExtResource("2_ofpqt")]
 position = Vector2(-8, 336)
 room_file = "uid://ckrvh11n1bwhi"
 exit_position = 2
 
-[node name="enemy" parent="." index="3" unique_id=823319220 node_paths=PackedStringArray("path") instance=ExtResource("3_ofpqt")]
-position = Vector2(909, 238)
-path = NodePath("../Path2D")
-can_patrol = true
-
-[node name="Path2D" type="Path2D" parent="." index="4" unique_id=1270212577]
+[node name="Path2D" type="Path2D" parent="." index="3" unique_id=1270212577]
 curve = SubResource("Curve2D_ofpqt")

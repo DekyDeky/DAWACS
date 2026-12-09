@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GlobalCombat="*uid://bgyobqlagcm21"
 GlobalPlayer="*uid://usqgy8v8h7sa"
+GlobalWorld="*uid://b7lwk8c6mcmko"
 
 [display]
 

@@ -159,7 +159,6 @@ func endCombat() -> void:
 	pass
 	
 func textbox(text: String) -> void:
-	print(text)
 	TextBox.text = text
 	panel.hide()
 	TextContainer.show()

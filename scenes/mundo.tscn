@@ -9,7 +9,7 @@ script = ExtResource("1_0vka0")
 
 [node name="CombatContainer" type="Node" parent="." unique_id=1106796355]
 
-[node name="Node2D2" parent="." unique_id=164053717 instance=ExtResource("3_0vka0")]
+[node name="first_room" parent="." unique_id=164053717 instance=ExtResource("3_0vka0")]
 script = null
 
 [node name="player" parent="." unique_id=401533793 instance=ExtResource("3_yi5ae")]

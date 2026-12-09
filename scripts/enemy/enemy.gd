@@ -11,11 +11,13 @@ class_name enemy
 @onready var sfx_sees: AudioStreamPlayer2D = $SFX/enemy_sees
 @onready var sfx_hit: AudioStreamPlayer2D = $SFX/enemy_hit
 
+@export var ID : String
 @export var resource: EnemyResource
 
 @export var path : Path2D
 @export var can_patrol : bool
 @export var flip_h : bool
+
 
 var nextPosition : Vector2
 

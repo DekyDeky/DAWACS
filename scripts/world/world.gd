@@ -23,6 +23,15 @@ func enterCombat(playerAdvantage: bool) -> void:
 			get_tree().reload_current_scene()
 			
 	GlobalCombat.actual_state = GlobalCombat.state.outside
+	
+	var room_name = GlobalCombat.enemy_world.get_parent().get_parent().name
+	
+	if not GlobalWorld.enemies_killed.has(room_name):
+		GlobalWorld.enemies_killed[room_name] = []
+		
+	GlobalWorld.enemies_killed[room_name].append(GlobalCombat.enemy_world.ID)
+	
+	print(GlobalWorld.enemies_killed)
 		
 	GlobalCombat.enemy_world = null
 	get_tree().paused = false
