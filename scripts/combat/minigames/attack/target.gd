@@ -4,16 +4,19 @@ var multiplierLabel : Resource = preload("res://scenes/minigames/multiplier.tscn
 var acertouCentro : bool = false
 
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
+@onready var sfx_center : AudioStreamPlayer2D = $SFX/target_center
+@onready var sfx_hit : AudioStreamPlayer2D = $SFX/target_hit
+@onready var timer : Timer = $Timer
 
 func _ready() -> void:
 	sprite.play("default")
 
 func _on_target_collision_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("ui_mouse_fire"):
+		timer.stop()
 		showLabel(GlobalCombat.attackMultiplier)
-		hitTarget()
 		sprite.play("breaking")
-		await sprite.animation_finished
+		await hitTarget()
 		queue_free()
 		
 
@@ -25,8 +28,12 @@ func _on_center_collision_input_event(viewport: Node, event: InputEvent, shape_i
 func hitTarget() -> void:
 	if acertouCentro:
 		GlobalCombat.attackMultiplier += 0.2
+		sfx_center.play()
+		await sfx_center.finished
 	else:
 		GlobalCombat.attackMultiplier += 0.1
+		sfx_hit.play()
+		await sfx_hit.finished
 		
 	
 

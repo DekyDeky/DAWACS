@@ -7,10 +7,14 @@ class_name bullet
 
 @export var margem_fade: float = 50.0
 
+@onready var sfx_shoot : AudioStreamPlayer2D = $SFX/shoot
+@onready var sfx_hit  : AudioStreamPlayer2D = $SFX/hit
+
 var multiplierLabel : Resource = preload("res://scenes/minigames/multiplier.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	sfx_shoot.play()
 	pass # Replace with function body.
 
 
@@ -44,11 +48,14 @@ func _process(delta: float) -> void:
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if (area.is_in_group("projectile")):
+		sfx_hit.play()
 		GlobalCombat.defenseIncrease += 0.175
 		GlobalCombat.attackMultiplier += 0.1
 		area.get_parent().queue_free()
-		queue_free()
 		var newMultiplierLabel = multiplierLabel.instantiate() as Label
 		newMultiplierLabel.text = ("+ " + str(GlobalCombat.defenseIncrease))
 		newMultiplierLabel.global_position = global_position + Vector2(13, -62)
 		self.get_parent().call_deferred("add_child", newMultiplierLabel)
+		self.hide()
+		await sfx_hit.finished
+		queue_free()

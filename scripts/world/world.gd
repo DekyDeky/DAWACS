@@ -9,7 +9,6 @@ func _ready() -> void:
 func enterCombat(playerAdvantage: bool) -> void:
 	print("Entrando em combate...")
 	get_tree().paused = true
-	await get_tree().create_timer(1.0).timeout
 	var newCombatScene = CombatScene.instantiate()
 	CombatContainer.add_child(newCombatScene)
 	PhysicsServer2D.set_active(true)

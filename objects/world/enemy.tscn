@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b3aptsms5rxl4" path="res://scripts/enemy/enemy.gd" id="1_gwbwg"]
 [ext_resource type="Resource" uid="uid://baeggh21rm3bc" path="res://resources/skeleton.tres" id="2_d83f0"]
+[ext_resource type="AudioStream" uid="uid://e6x6h2acm1h0" path="res://sfx/enemies/enemy_hit_1.mp3" id="3_7w0gx"]
+[ext_resource type="AudioStream" uid="uid://dlipdpyxr24x7" path="res://sfx/enemies/enemy_attacked.mp3" id="3_oaty5"]
+[ext_resource type="AudioStream" uid="uid://by2fdvncd3y60" path="res://sfx/enemies/enemy_sees.mp3" id="4_alf2g"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
 radius = 21.0
@@ -51,10 +54,24 @@ shape = SubResource("CircleShape2D_gwbwg")
 unique_name_in_owner = true
 polygon = PackedVector2Array(-1, 4, 154, -112, 154, 97)
 
+[node name="Polygon2D" type="Polygon2D" parent="enter_area" unique_id=1694162034]
+color = Color(0.77254903, 0, 0, 0.4745098)
+
 [node name="exit_area" type="Area2D" parent="." unique_id=1058177756]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit_area" unique_id=1378412180]
 shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="SFX" type="Node2D" parent="." unique_id=1246621917]
+
+[node name="enemy_hit" type="AudioStreamPlayer2D" parent="SFX" unique_id=757981533]
+stream = ExtResource("3_7w0gx")
+
+[node name="enemy_attacked" type="AudioStreamPlayer2D" parent="SFX" unique_id=1907970803]
+stream = ExtResource("3_oaty5")
+
+[node name="enemy_sees" type="AudioStreamPlayer2D" parent="SFX" unique_id=1026067795]
+stream = ExtResource("4_alf2g")
 
 [connection signal="animation_finished" from="sprite" to="." method="_on_sprite_animation_finished"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

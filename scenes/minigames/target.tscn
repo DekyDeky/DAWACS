@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://cs1ltjigqbg3y" path="res://sprites/minigames/attack/target.png" id="1_1mr85"]
 [ext_resource type="Script" uid="uid://ormugjb3q5d4" path="res://scripts/combat/minigames/attack/target.gd" id="1_4puyr"]
+[ext_resource type="AudioStream" uid="uid://b7y4vspfri8a0" path="res://sfx/target/destroyed.mp3" id="3_gdh0v"]
+[ext_resource type="AudioStream" uid="uid://bl2d5n32rnpf1" path="res://sfx/target/hit.mp3" id="4_d38ft"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
 radius = 67.00746
@@ -78,6 +80,14 @@ autostart = true
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_bxygo")
 animation = &"breaking"
+
+[node name="SFX" type="Node2D" parent="." unique_id=1129417204]
+
+[node name="target_center" type="AudioStreamPlayer2D" parent="SFX" unique_id=1149964117]
+stream = ExtResource("3_gdh0v")
+
+[node name="target_hit" type="AudioStreamPlayer2D" parent="SFX" unique_id=943831898]
+stream = ExtResource("4_d38ft")
 
 [connection signal="input_event" from="TargetCollision" to="." method="_on_target_collision_input_event"]
 [connection signal="input_event" from="CenterCollision" to="." method="_on_center_collision_input_event"]

@@ -4,7 +4,12 @@ class_name enemy
 @onready var player_node: CharacterBody2D = get_tree().get_first_node_in_group("player")
 @onready var animated_sprite: AnimatedSprite2D = %sprite
 @onready var visao: Node2D = %visao
+@onready var visual_vision : Polygon2D = $enter_area/Polygon2D
 @onready var attack: Node2D = $Ataque
+
+@onready var sfx_attacked: AudioStreamPlayer2D = $SFX/enemy_attacked
+@onready var sfx_sees: AudioStreamPlayer2D = $SFX/enemy_sees
+@onready var sfx_hit: AudioStreamPlayer2D = $SFX/enemy_hit
 
 @export var resource: EnemyResource
 
@@ -18,6 +23,8 @@ var states: Dictionary = {}
 var active_state: StateWorld
 
 func _ready() -> void:	
+	visual_vision.polygon = visao.polygon
+	
 	states["idle"] = StateIdle.new()
 	states["chasing"] = StateChasing.new()
 	states["attacking"] = StateAttacking.new()
@@ -31,6 +38,7 @@ func _ready() -> void:
 	if(flip_h):
 		animated_sprite.flip_h = false
 		visao.rotation_degrees = 180.0
+		visual_vision.rotation_degrees = 180.0
 		attack.rotation_degrees = 180.0
 	
 	if(can_patrol):
@@ -52,8 +60,10 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		active_state.switch("attacking")
 
 func _on_enter_area_body_entered(body: Node2D) -> void:
-	if body == player_node:
+	if body == player_node and active_state != states["chasing"]:
+		sfx_sees.play()
 		active_state.switch("chasing")
+		await sfx_sees.finished
 
 func _on_exit_area_body_exited(body: Node2D) -> void:
 	if body == player_node:
@@ -76,8 +86,12 @@ func enterCombat(playerHaveAdvantage : bool):
 	GlobalCombat.enemy_world = self
 	
 	if(playerHaveAdvantage):
+		sfx_attacked.play()
 		active_state.switch("hurt")
 		GlobalCombat.playerHaveAdvantage = true
+		await sfx_attacked.finished
+	else:
+		sfx_hit.play()
 		
 	var world = get_tree().get_first_node_in_group("world")
 	world.enterCombat(playerHaveAdvantage)

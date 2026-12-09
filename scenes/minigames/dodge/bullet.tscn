@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://34apilsxahg6" path="res://scripts/combat/minigames/dodge/shoot.gd" id="1_a6xgp"]
 [ext_resource type="Texture2D" uid="uid://bkjhopdrxtv27" path="res://sprites/minigames/dodge/shoot.png" id="2_b6eky"]
+[ext_resource type="AudioStream" uid="uid://cn4vnbyhaggai" path="res://sfx/shoot/shoot.mp3" id="3_h4rbq"]
+[ext_resource type="AudioStream" uid="uid://dng8kneu6s04n" path="res://sfx/shoot/hit.mp3" id="4_5ijvb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(3.3333335, 7.5)
@@ -17,5 +19,13 @@ texture = ExtResource("2_b6eky")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=614717740]
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="SFX" type="Node2D" parent="." unique_id=179661779]
+
+[node name="shoot" type="AudioStreamPlayer2D" parent="SFX" unique_id=391539489]
+stream = ExtResource("3_h4rbq")
+
+[node name="hit" type="AudioStreamPlayer2D" parent="SFX" unique_id=815659671]
+stream = ExtResource("4_5ijvb")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
