@@ -23,6 +23,13 @@ extends Node
 @onready var center : Vector2 = get_viewport().get_visible_rect().size / 2
 @onready var enemyDamage : Array[float]
 
+@onready var HP_Text_Value : Label = $UI/Panel/Player_Stats/HP/HP_Value
+@onready var HP_Bar_Value : ProgressBar = $UI/Panel/Player_Stats/HP/ProgressBar
+
+@onready var Level_Text_Value : Label = $UI/Panel/Player_Stats/Level/Level_Value
+
+@onready var DMGMult_Text_Value : Label = $UI/Panel/Player_Stats/Damage/Dmg_value
+
 var enemy : EnemyCombat
 
 var triedToEscape : bool = false
@@ -55,8 +62,13 @@ func _ready() -> void:
 	
 	#lifeBar.get_node("hpLabel").text = (str(teste.max_health) + "/" + str(teste.max_health))
 	
-	playerStats.get_node("HP").text = ("HP: " + str(playerCurrentHP) + "/" + str(GlobalPlayer.player_max_hp))
-	playerStats.get_node("Defense").text = ("Defense: " + str(playerCurrentDefense))
+	HP_Text_Value.text = (str(playerCurrentHP) + "/" + str(GlobalPlayer.player_max_hp))
+	HP_Bar_Value.max_value = GlobalPlayer.player_max_hp
+	HP_Bar_Value.value = GlobalPlayer.player_current_hp
+	
+	Level_Text_Value.text = str(GlobalPlayer.player_level)
+	
+	DMGMult_Text_Value.text = "x" + str(GlobalCombat.attackMultiplier)
 
 func _process(delta: float) -> void:
 	if(finishCombat):
@@ -78,6 +90,7 @@ func _on_btn_attack_pressed() -> void:
 	await textbox(encounter.name + " took " + str(damage) + " points of damage.")
 	
 	GlobalCombat.attackMultiplier = 0.0
+	DMGMult_Text_Value.text = "x" + str(GlobalCombat.attackMultiplier)
 	
 	if ( killedIt ):
 		enemy.switch_state("hurt")
@@ -101,6 +114,7 @@ func _on_btn_guard_pressed() -> void:
 	$UI.show()
 	await textbox("For this turn, your defense increased by " + str(snapped((playerCurrentDefense * GlobalCombat.defenseIncrease) / playerCurrentDefense, 0.01)) + "%")
 	await textbox("Your attack multiplier is x" + str(GlobalCombat.attackMultiplier))
+	DMGMult_Text_Value.text = "x" + str(GlobalCombat.attackMultiplier)
 	enemy_turn()
 
 func _on_btn_run_pressed() -> void:
@@ -135,7 +149,9 @@ func player_take_damage(damage) -> void:
 		playerCurrentHP = 0.0
 		GlobalCombat.actual_state = GlobalCombat.state.lose
 		finishCombat = true
-	playerStats.get_node("HP").text = ("HP: " + str(playerCurrentHP) + "/" + str(GlobalPlayer.player_max_hp))
+	#playerStats.get_node("HP").text = ("HP: " + str(playerCurrentHP) + "/" + str(GlobalPlayer.player_max_hp))
+	HP_Text_Value.text = (str(playerCurrentHP) + "/" + str(GlobalPlayer.player_max_hp))
+	HP_Bar_Value.value = playerCurrentHP
 	
 func calc_damage(damage) -> float:
 	var variation = rng.randf_range(0.9, 1.1)
