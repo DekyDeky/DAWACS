@@ -15,7 +15,6 @@ func _ready() -> void:
 	panel = $Control/Panel
 	targetContainer = $TargetContainer
 	targetTimer = $CreateTargetTimer
-	print(panel.position)
 
 func _on_timer_timeout() -> void:
 	var rng = RandomNumberGenerator.new()
@@ -28,7 +27,6 @@ func _on_timer_timeout() -> void:
 	targetContainer.add_child(newTarget)
 	
 	howManyTargets += 1
-	print(howManyTargets)
 	
 func _physics_process(delta: float) -> void:
 	if howManyTargets >= 10:

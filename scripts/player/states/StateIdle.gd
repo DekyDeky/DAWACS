@@ -2,7 +2,6 @@ extends StateWorld
 class_name StatePlayerIdle
 
 func enter():
-	print("Parado")
 	character.velocity = Vector2.ZERO
 	if character.character_sprites:
 		character.character_sprites.play("idle")

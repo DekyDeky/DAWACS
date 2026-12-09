@@ -48,7 +48,6 @@ func _physics_process(delta: float) -> void:
 	active_state.physics_update(delta)
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	print("Tomê-le")
 	if body == player_node:
 		active_state.switch("attacking")
 
@@ -57,7 +56,6 @@ func _on_enter_area_body_entered(body: Node2D) -> void:
 		active_state.switch("chasing")
 
 func _on_exit_area_body_exited(body: Node2D) -> void:
-	print("Cadê?")
 	if body == player_node:
 		if (can_patrol):
 			active_state.switch("idle")

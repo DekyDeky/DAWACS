@@ -1,43 +1,61 @@
 [gd_scene format=4 uid="uid://bqiv1xl5k667f"]
 
-[ext_resource type="PackedScene" uid="uid://dvtbdc8dto20x" path="res://objects/world/player.tscn" id="1_pafuv"]
+[ext_resource type="Script" uid="uid://b0vvu6mk20pgm" path="res://scripts/world/room_base.gd" id="1_6qhtq"]
 [ext_resource type="Texture2D" uid="uid://b5c1aa5f5aqhb" path="res://sprites/scenario/walls.png" id="2_6qhtq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vwj67"]
 texture = ExtResource("2_6qhtq")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
-0:0/0/y_sort_origin = 1
+0:0/0/z_index = -1
+0:0/0/y_sort_origin = 64
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
-1:0/0/y_sort_origin = 1
+1:0/0/z_index = -1
+1:0/0/y_sort_origin = 64
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:0/0 = 0
+2:0/0/z_index = -1
+2:0/0/y_sort_origin = 64
 2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 3:0/0 = 0
-3:0/0/y_sort_origin = 64
+3:0/0/y_sort_origin = -64
 3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 4:0/0 = 0
-4:0/0/y_sort_origin = 64
+4:0/0/y_sort_origin = -64
 4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 5:0/0 = 0
-5:0/0/y_sort_origin = 64
+5:0/0/y_sort_origin = -64
 5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 6:0/0 = 0
+6:0/0/z_index = -1
+6:0/0/y_sort_origin = 64
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 7:0/0 = 0
+7:0/0/y_sort_origin = -64
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 9:0/0 = 0
+9:0/0/z_index = -1
+9:0/0/y_sort_origin = 64
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 10:0/0 = 0
+10:0/0/z_index = -1
+10:0/0/y_sort_origin = 64
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 11:0/0 = 0
+11:0/0/y_sort_origin = -64
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 8:0/0 = 0
+8:0/0/z_index = -1
+8:0/0/y_sort_origin = 64
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSet" id="TileSet_bxygo"]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_vwj67")
 
 [node name="Node2D" type="Node2D" unique_id=2066077542]
-
-[node name="player" parent="." unique_id=401533793 instance=ExtResource("1_pafuv")]
-position = Vector2(363, 250)
+script = ExtResource("1_6qhtq")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=972705732]
 y_sort_enabled = true

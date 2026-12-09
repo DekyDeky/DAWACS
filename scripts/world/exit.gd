@@ -14,11 +14,11 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if(body.is_in_group("player")):
-		print("saindo...")
-		GlobalPlayer.last_vector = body.global_position
+		GlobalPlayer.last_x = body.global_position[0]
+		GlobalPlayer.last_y = body.global_position[1]
 		GlobalPlayer.last_exit = exit_position
 		var newRoom = room.instantiate()
-		world.add_child(newRoom)
+		world.call_deferred("add_child", newRoom)
 		actualRoom.queue_free()
 		
 		

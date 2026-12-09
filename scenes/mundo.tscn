@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c5rsr1vtarqns" path="res://scripts/world/world.gd" id="1_0vka0"]
 [ext_resource type="PackedScene" uid="uid://ckrvh11n1bwhi" path="res://scenes/rooms/first_room.tscn" id="3_0vka0"]
+[ext_resource type="PackedScene" uid="uid://dvtbdc8dto20x" path="res://objects/world/player.tscn" id="3_yi5ae"]
 
 [node name="Mundo" type="Node" unique_id=1703550530 groups=["world"]]
 script = ExtResource("1_0vka0")
@@ -9,3 +10,7 @@ script = ExtResource("1_0vka0")
 [node name="CombatContainer" type="Node" parent="." unique_id=1106796355]
 
 [node name="Node2D2" parent="." unique_id=164053717 instance=ExtResource("3_0vka0")]
+script = null
+
+[node name="player" parent="." unique_id=401533793 instance=ExtResource("3_yi5ae")]
+position = Vector2(344, 372)

@@ -29,7 +29,6 @@ var finishCombat : bool = false
 signal finished
 
 func _ready() -> void:
-	print("PAPOEP")
 	encounter = GlobalCombat.encounter
 	enemyDamage = encounter.damage
 	
