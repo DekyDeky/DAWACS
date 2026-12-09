@@ -2,6 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://bqiv1xl5k667f" path="res://scenes/room_base.tscn" id="1_pgnie"]
 [ext_resource type="PackedScene" uid="uid://bt2kt6bb0fapo" path="res://scenes/exit.tscn" id="2_ofpqt"]
+[ext_resource type="PackedScene" uid="uid://dgts437dsw670" path="res://objects/world/enemy.tscn" id="3_ofpqt"]
+
+[sub_resource type="Curve2D" id="Curve2D_ofpqt"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 926, 275, 0, 0, 0, 0, 926, 483, 0, 0, 0, 0, 189, 491, 0, 0, 0, 0, 192, 276, 0, 0, 0, 0, 565, 359)
+}
+point_count = 5
 
 [node name="Node2D" unique_id=2066077542 instance=ExtResource("1_pgnie")]
 
@@ -15,3 +22,11 @@ tile_map_data = PackedByteArray("AAD+/w0AAAACAAAAAAD+/wsAAAAFAAAAAAD+/wkAAAALAAA
 position = Vector2(-8, 336)
 room_file = "uid://ckrvh11n1bwhi"
 exit_position = 2
+
+[node name="enemy" parent="." index="3" unique_id=823319220 node_paths=PackedStringArray("path") instance=ExtResource("3_ofpqt")]
+position = Vector2(909, 238)
+path = NodePath("../Path2D")
+can_patrol = true
+
+[node name="Path2D" type="Path2D" parent="." index="4" unique_id=1270212577]
+curve = SubResource("Curve2D_ofpqt")
