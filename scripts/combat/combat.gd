@@ -3,6 +3,11 @@ extends Node
 @onready var world : Node2D = $World
 
 @onready var encounter : EnemyResource
+
+@onready var TextContainer : Panel = $UI/TextContainer
+@onready var TextBox : Label = $UI/TextContainer/Label
+
+@onready var panel : Panel = $UI/Panel
 @onready var playerStats : Control = $UI/Panel/Player_Stats
 
 @onready var playerCurrentHP : float = GlobalPlayer.player_current_hp
@@ -26,9 +31,11 @@ var rng = RandomNumberGenerator.new()
 
 var finishCombat : bool = false
 
+signal close_text_box
 signal finished
 
 func _ready() -> void:
+	TextContainer.hide()
 	encounter = GlobalCombat.encounter
 	enemyDamage = encounter.damage
 	
@@ -38,8 +45,10 @@ func _ready() -> void:
 	enemy = newEnemy
 	
 	if(GlobalCombat.playerHaveAdvantage):
+		await textbox("you found a " + encounter.name + ".")
 		GlobalCombat.attackMultiplier = 0.5
 	else:
+		await textbox(encounter.name + " have found you.")
 		var initialDamage = snapped(rng.randf_range(enemyDamage[0], enemyDamage[1]), 0.01)
 		enemy.showLabel(initialDamage)
 		playerCurrentHP -= initialDamage
@@ -60,16 +69,22 @@ func _on_btn_attack_pressed() -> void:
 	await newMinimage.minigameEnded
 	$UI.show()
 	
-	var damage = round(GlobalPlayer.player_damage * GlobalCombat.attackMultiplier)
+	var rngDamage = rng.randf_range(GlobalPlayer.player_damage_range[0], GlobalPlayer.player_damage_range[1])
+	var damage = round(rngDamage * GlobalCombat.attackMultiplier)
 	var killedIt = enemy.reduceHP(damage)
 	enemy.showLabel(damage)
 	
 	enemy.switch_state("hurt")
-	await enemy.animated_sprite.animation_changed
+	await textbox(encounter.name + " took " + str(damage) + " points of damage.")
 	
 	GlobalCombat.attackMultiplier = 0.0
 	
 	if ( killedIt ):
+		var xp = snapped(rng.randf_range(encounter.xp_range[0], encounter.xp_range[1]), 0.01)
+		GlobalPlayer.player_exp += xp
+		await textbox("You defeated " + encounter.name + " and gained " + str(xp) + " XP")
+		if GlobalPlayer.player_exp >= GlobalPlayer.player_next_level:
+			await leveUp()
 		GlobalCombat.actual_state = GlobalCombat.state.win
 		finishCombat = true
 		return
@@ -83,6 +98,8 @@ func _on_btn_guard_pressed() -> void:
 	MinigameLayer.add_child(newMinigame)
 	await newMinigame.minigameEnded
 	$UI.show()
+	await textbox("For this turn, your defense increased by " + str(snapped((playerCurrentDefense * GlobalCombat.defenseIncrease) / playerCurrentDefense, 0.01)) + "%")
+	await textbox("Your attack multiplier is x" + str(GlobalCombat.attackMultiplier))
 	enemy_turn()
 
 func _on_btn_run_pressed() -> void:
@@ -91,21 +108,24 @@ func _on_btn_run_pressed() -> void:
 	newMinigame.projectile_texture = encounter.textureProjectileCombat
 	MinigameLayer.add_child(newMinigame)
 	var escaped = await newMinigame.minigameEnded
+	$UI.show()
 	if (escaped):
 		GlobalCombat.actual_state = GlobalCombat.state.escaped
 		finishCombat = true
+		await textbox("You escaped!")
 	else:
 		triedToEscape = true
-	$UI.show()
-	enemy_turn()
+		await textbox("The " + encounter.name + " won't let you escape.")
+		enemy_turn()
 	
 func enemy_turn() -> void:
 	defineAllButtons(true)
-	var damageRng = rng.randfn(enemy.resource.damage[0], enemy.resource.damage[0])
+	var damageRng = rng.randf_range(enemy.resource.damage[0], enemy.resource.damage[0])
 	var damage = snapped(calc_damage(damageRng), 0.01)
 	enemy.switch_state("attack")
 	enemy.showLabel(damage)
 	player_take_damage(damage)
+	await textbox(encounter.name + " attacks you! Dealing " + str(damage) + " points of damage.")
 	defineAllButtons(false)
 
 func player_take_damage(damage) -> void:
@@ -137,5 +157,42 @@ func endCombat() -> void:
 	finished.emit()
 	queue_free()
 	pass
+	
+func textbox(text: String) -> void:
+	print(text)
+	TextBox.text = text
+	panel.hide()
+	TextContainer.show()
+	await close_text_box
+	TextContainer.hide()
+	panel.show()
+	
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		close_text_box.emit()
+	
+func leveUp() -> void:
+	var old_denfese : float = GlobalPlayer.player_current_defense
+	var old_damage : Array[float] = GlobalPlayer.player_damage_range
+	var old_hp : float = GlobalPlayer.player_max_hp
+	
+	GlobalPlayer.player_level += 1
+	GlobalPlayer.player_next_level = GlobalPlayer.player_base_xp_level * pow(GlobalPlayer.player_level, 1.5)
+	
+	await textbox("You leveled up!")
+	
+	GlobalPlayer.player_current_defense = GlobalPlayer.player_current_defense + (GlobalPlayer.player_level - 1)
+	await textbox("Your defense increased from " + str(old_denfese) + " to " + str(GlobalPlayer.player_current_defense))
+
+	var damage_min : float = GlobalPlayer.player_damage_range[0] + (GlobalPlayer.player_level - 1)
+	var damage_max : float = GlobalPlayer.player_damage_range[1] + (GlobalPlayer.player_level - 1)
+	GlobalPlayer.player_damage_range = [damage_min, damage_max]
+	await textbox("Your damage range increased from " + str(old_damage[0]) + "-" + str(old_damage[1]) + " to " + str(GlobalPlayer.player_damage_range[0]) + "-" + str(GlobalPlayer.player_damage_range[1]))
+	
+	GlobalPlayer.player_max_hp += GlobalPlayer.player_max_hp_base + (GlobalPlayer.player_level - 1)
+	await textbox("Your HP increased from " + str(old_hp) + " to " + str(GlobalPlayer.player_max_hp))
+	
+	GlobalPlayer.player_current_hp = GlobalPlayer.player_max_hp
 	
 	

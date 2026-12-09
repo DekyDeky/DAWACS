@@ -268,7 +268,8 @@ animations = [{
 
 [resource]
 script = ExtResource("1_5bmpc")
-name = "Inimigo"
+name = "Skeleton"
+max_health = 30.0
 damage = Array[float]([1.0, 3.0])
 textureIdle = SubResource("SpriteFrames_1hw5a")
 textureMovement = SubResource("SpriteFrames_0yss8")
