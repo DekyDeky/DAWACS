@@ -8,11 +8,14 @@ var acertouCentro : bool = false
 @onready var sfx_hit : AudioStreamPlayer2D = $SFX/target_hit
 @onready var timer : Timer = $Timer
 
+var destroyed : bool = false
+
 func _ready() -> void:
 	sprite.play("default")
 
 func _on_target_collision_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event.is_action_pressed("ui_mouse_fire"):
+	if event.is_action_pressed("ui_mouse_fire") and not destroyed:
+		destroyed = true
 		timer.stop()
 		showLabel(GlobalCombat.attackMultiplier)
 		sprite.play("breaking")

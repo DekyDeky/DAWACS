@@ -80,6 +80,7 @@ func _on_btn_attack_pressed() -> void:
 	GlobalCombat.attackMultiplier = 0.0
 	
 	if ( killedIt ):
+		enemy.switch_state("hurt")
 		var xp = snapped(rng.randf_range(encounter.xp_range[0], encounter.xp_range[1]), 0.01)
 		GlobalPlayer.player_exp += xp
 		await textbox("You defeated " + encounter.name + " and gained " + str(xp) + " XP")
@@ -153,7 +154,7 @@ func defineAllButtons(disabled : bool) -> void:
 
 func endCombat() -> void:
 	$UI.hide()
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(1.0).timeout
 	finished.emit()
 	queue_free()
 	pass
