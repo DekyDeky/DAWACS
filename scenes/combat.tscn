@@ -1,47 +1,8 @@
 [gd_scene format=3 uid="uid://b464f41ko1nhq"]
 
 [ext_resource type="Script" uid="uid://2utxavsjbom7" path="res://scripts/combat/combat.gd" id="1_4l26h"]
+[ext_resource type="Theme" uid="uid://crft0n3006ay2" path="res://ui_theme.tres" id="2_aic3r"]
 [ext_resource type="FontFile" uid="uid://dopv2mj2piyou" path="res://fonts/VT323-Regular.ttf" id="2_qajva"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6e5j6"]
-bg_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_36she"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
-border_blend = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxygo"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5cd4i"]
-bg_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
-border_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
-
-[sub_resource type="Theme" id="Theme_wainp"]
-Button/colors/font_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
-Button/colors/font_focus_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
-Button/colors/font_hover_color = Color(0, 0, 0, 1)
-Button/colors/font_hover_pressed_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
-Button/colors/font_pressed_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
-Button/font_sizes/font_size = 32
-Button/fonts/font = ExtResource("2_qajva")
-Button/styles/hover = SubResource("StyleBoxFlat_6e5j6")
-Button/styles/normal = SubResource("StyleBoxFlat_36she")
-Label/colors/font_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
-Label/font_sizes/font_size = 24
-Label/fonts/font = ExtResource("2_qajva")
-ProgressBar/styles/background = SubResource("StyleBoxFlat_bxygo")
-ProgressBar/styles/fill = SubResource("StyleBoxFlat_5cd4i")
 
 [node name="Combat" type="Node" unique_id=448558956]
 script = ExtResource("1_4l26h")
@@ -55,7 +16,7 @@ anchor_bottom = 1.0
 offset_top = 502.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_wainp")
+theme = ExtResource("2_aic3r")
 
 [node name="TextContainer" type="Panel" parent="UI" unique_id=90006911]
 visible = false
@@ -201,7 +162,9 @@ offset_right = 37.0
 offset_bottom = 21.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
+theme_override_constants/outline_size = 3
 text = "20/20"
 horizontal_alignment = 1
 

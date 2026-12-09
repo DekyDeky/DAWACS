@@ -3,6 +3,22 @@
 [ext_resource type="Script" uid="uid://c5rsr1vtarqns" path="res://scripts/world/world.gd" id="1_0vka0"]
 [ext_resource type="PackedScene" uid="uid://ckrvh11n1bwhi" path="res://scenes/rooms/first_room.tscn" id="3_0vka0"]
 [ext_resource type="PackedScene" uid="uid://dvtbdc8dto20x" path="res://objects/world/player.tscn" id="3_yi5ae"]
+[ext_resource type="Shader" uid="uid://cp48o5ku3o1x2" path="res://shaders/ctv.gdshader" id="4_yi5ae"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("4_yi5ae")
+shader_parameter/curvature = 0.12
+shader_parameter/scanline_strength = 0.35
+shader_parameter/scanline_count = 360.0
+shader_parameter/scanline_speed = 0.0
+shader_parameter/mask_strength = 0.2
+shader_parameter/mask_size = 3.0
+shader_parameter/chroma_offset = 1.0
+shader_parameter/vignette_strength = 0.6
+shader_parameter/brightness = 1.15
+shader_parameter/flicker = 0.02
+shader_parameter/noise_amount = 0.03
+shader_parameter/border_color = Color(0, 0, 0, 1)
 
 [node name="Mundo" type="Node" unique_id=1703550530 groups=["world"]]
 script = ExtResource("1_0vka0")
@@ -14,3 +30,14 @@ script = null
 
 [node name="player" parent="." unique_id=401533793 instance=ExtResource("3_yi5ae")]
 position = Vector2(344, 372)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=456111288]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=900363075]
+material = SubResource("ShaderMaterial_g4v7s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -18,6 +18,8 @@ func enterCombat(playerAdvantage: bool) -> void:
 		GlobalCombat.state.win:
 			GlobalCombat.enemy_world.queue_free()
 		GlobalCombat.state.escaped:
+			GlobalCombat.enemy_world.switch_state("idle")
+			await get_tree().create_timer(1.5).timeout
 			GlobalCombat.enemy_world.switch_state("chasing")
 		GlobalCombat.state.lose:
 			get_tree().reload_current_scene()
