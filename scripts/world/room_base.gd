@@ -12,7 +12,7 @@ func _ready() -> void:
 		for ID in GlobalWorld.enemies_killed[room_name]:
 			print(ID)
 			for enemy : enemy in enemies.get_children():
-				if enemy.ID == ID:
+				if GlobalWorld.id_inimigo(enemy, self) == ID:
 					enemy.queue_free()
 
 	if GlobalPlayer.last_exit != null:

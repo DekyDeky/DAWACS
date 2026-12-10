@@ -15,6 +15,7 @@ func _ready() -> void:
 	panel = $Control/Panel
 	targetContainer = $TargetContainer
 	targetTimer = $CreateTargetTimer
+	targetTimer.start(targetTimer.wait_time * Oficina.ritmo())
 
 func _on_timer_timeout() -> void:
 	var rng = RandomNumberGenerator.new()
@@ -30,8 +31,9 @@ func _on_timer_timeout() -> void:
 	
 func _physics_process(delta: float) -> void:
 	if howManyTargets >= 10:
+		set_physics_process(false)
 		targetTimer.stop()
-		await get_tree().create_timer(2.0).timeout
+		await get_tree().create_timer(2.0 * Oficina.ritmo()).timeout
 		minigameEnded.emit()
 		queue_free()
 	

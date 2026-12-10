@@ -12,6 +12,8 @@ var destroyed : bool = false
 
 func _ready() -> void:
 	sprite.play("default")
+	sprite.speed_scale = 1.0 / Oficina.ritmo()
+	timer.start(timer.wait_time * Oficina.ritmo())
 
 func _on_target_collision_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("ui_mouse_fire") and not destroyed:

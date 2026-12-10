@@ -24,7 +24,7 @@ func _ready() -> void:
 	character.failed.connect(failed)
 
 func _process(delta: float) -> void:
-	if(howManyProjectiles >= 20):
+	if(howManyProjectiles >= ceili(20.0 / Oficina.ritmo())):
 		minigameEnd = true
 		timer.stop()
 
@@ -65,7 +65,12 @@ func failed() -> void:
 	timer.stop()
 	endMinigame(false)
 	
+var encerrando := false
+
 func endMinigame(win : bool) -> void:
+	if encerrando:
+		return
+	encerrando = true
 	await get_tree().create_timer(2.0).timeout
 	minigameEnded.emit(win)	
 	queue_free()

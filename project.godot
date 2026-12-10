@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+Oficina="*res://scripts/forja/oficina.gd"
 GlobalCombat="*uid://bgyobqlagcm21"
 GlobalPlayer="*uid://usqgy8v8h7sa"
 GlobalWorld="*uid://b7lwk8c6mcmko"

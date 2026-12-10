@@ -84,14 +84,24 @@ func _on_sprite_animation_finished() -> void:
 		else:
 			active_state.switch("chasing")
 
+var protegido_ate := 0
+
+func apos_fuga() -> void:
+	protegido_ate = Time.get_ticks_msec() + 1500
+	switch_state("idle")
+	await get_tree().create_timer(1.5, false).timeout
+	switch_state("chasing")
+
 func enterCombat(playerHaveAdvantage : bool):
+	if GlobalCombat.enemy_world != null or Time.get_ticks_msec() < protegido_ate:
+		return
+	GlobalCombat.playerHaveAdvantage = playerHaveAdvantage
 	GlobalCombat.encounter = resource
 	GlobalCombat.enemy_world = self
 	
 	if(playerHaveAdvantage):
 		sfx_attacked.play()
 		active_state.switch("hurt")
-		GlobalCombat.playerHaveAdvantage = true
 		await sfx_attacked.finished
 	else:
 		sfx_hit.play()

@@ -40,7 +40,7 @@ func _on_create_objects_timer_timeout() -> void:
 	newProjectile.limit = limit_projectile
 	newProjectile.panel = panel
 	newProjectile.global_position = Vector2(x, panel_position[1]+50)
-	newProjectile.speed = speed
+	newProjectile.speed = speed / Oficina.ritmo()
 	DangersContainer.add_child(newProjectile)
 	
 	howManyProjectiles += 1
