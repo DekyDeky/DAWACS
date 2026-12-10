@@ -7,6 +7,8 @@ const Inventario = preload("res://scripts/forja/inventario.gd")
 @onready var EQUIPAR: AudioStream = load("res://sfx/forja/equipar.mp3")
 @onready var QUEBRA: AudioStream = load("res://sfx/target/destroyed.mp3")
 
+@onready var theme : Theme = load("res://ui_theme.tres")
+
 const Checkpoint = preload("res://scripts/forja/checkpoint.gd")
 const Efeitos = preload("res://scripts/forja/efeitos.gd")
 var retomada := {}
@@ -34,6 +36,7 @@ func _ready() -> void:
 	janela.size = Vector2i(700, 550)
 	janela.transient = true
 	janela.exclusive = true
+	janela.theme = theme
 	add_child(janela)
 	janela.close_requested.connect(fechar)
 	janela.window_input.connect(func(event: InputEvent):

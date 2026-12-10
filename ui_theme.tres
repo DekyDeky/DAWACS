@@ -1,6 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://crft0n3006ay2"]
 
 [ext_resource type="FontFile" uid="uid://dopv2mj2piyou" path="res://fonts/VT323-Regular.ttf" id="1_touxu"]
+[ext_resource type="Texture2D" uid="uid://bhnq675vpyfp3" path="res://sprites/close.png" id="2_tbeor"]
+[ext_resource type="Texture2D" uid="uid://dkepgsj71j44n" path="res://sprites/close2.png" id="3_mk0s6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6e5j6"]
 bg_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
@@ -41,3 +43,8 @@ Label/font_sizes/font_size = 24
 Label/fonts/font = ExtResource("1_touxu")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_bxygo")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_5cd4i")
+Window/colors/title_color = Color(0.2901961, 0.9647059, 0.14901961, 1)
+Window/font_sizes/title_font_size = 16
+Window/fonts/title_font = ExtResource("1_touxu")
+Window/icons/close = ExtResource("2_tbeor")
+Window/icons/close_pressed = ExtResource("3_mk0s6")
