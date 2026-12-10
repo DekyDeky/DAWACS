@@ -8,6 +8,8 @@ extends Resource
 @export var damage_weight : float = 1
 @export var xp_range : Array[float] = [5.0, 7.0]
 
+@export var scale : float = 10.0
+
 @export_group("animationsWorld")
 @export var textureIdle: SpriteFrames
 @export var textureMovement: SpriteFrames
@@ -18,7 +20,7 @@ extends Resource
 @export var textureIdleCombat: SpriteFrames
 @export var textureAttackCombat: SpriteFrames
 @export var textureHabilityCombat: SpriteFrames
-@export var textureProjectileCombat: Texture
+@export var textureProjectileCombat: SpriteFrames
 @export var textureHurtCombat: SpriteFrames
 
 @export_group("drops")

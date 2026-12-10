@@ -266,6 +266,21 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ix22"]
+atlas = ExtResource("5_sa080")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nf86h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ix22")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [resource]
 script = ExtResource("1_5bmpc")
 name = "Skeleton"
@@ -277,6 +292,6 @@ textureAttack = SubResource("SpriteFrames_tt10d")
 textureHurt = SubResource("SpriteFrames_yi5ae")
 textureIdleCombat = SubResource("SpriteFrames_57qmd")
 textureAttackCombat = SubResource("SpriteFrames_j06e5")
-textureProjectileCombat = ExtResource("5_sa080")
+textureProjectileCombat = SubResource("SpriteFrames_nf86h")
 textureHurtCombat = SubResource("SpriteFrames_vwj67")
 metadata/_custom_type_script = "uid://c6whe662n3iqs"

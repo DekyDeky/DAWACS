@@ -40,6 +40,6 @@ text = "10/20"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1455862033]
 position = Vector2(576, 324)
-scale = Vector2(10, 10)
+scale = Vector2(9, 9)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &""

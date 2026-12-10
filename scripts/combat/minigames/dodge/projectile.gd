@@ -6,10 +6,10 @@ class_name Projectile
 @export var limit : float
 @export var margem_fade: float = 50.0
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision : CollisionShape2D = $Projectile/CollisionShape2D
 
-@export var sprite_texture: Texture
+@export var sprite_texture: SpriteFrames
 
 @export var axis : String = "y"
 @export var direction : int = 1
@@ -17,7 +17,8 @@ class_name Projectile
 var rng = RandomNumberGenerator.new()
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	sprite.texture = sprite_texture
+	sprite.sprite_frames = sprite_texture
+	sprite.play("default")
 	adaptar_colisao()
 
 
@@ -69,8 +70,9 @@ func _process(delta: float) -> void:
 	
 
 func adaptar_colisao():
-	if sprite.texture:
-		var tamanho = sprite.texture.get_size() * sprite.scale
+	if sprite.sprite_frames:
+		var tex := sprite.sprite_frames.get_frame_texture("default", 0)
+		var tamanho = tex.get_size() * sprite.scale
 		
 		var novo_shape = RectangleShape2D.new()
 		novo_shape.size = tamanho

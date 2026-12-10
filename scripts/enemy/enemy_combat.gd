@@ -14,6 +14,7 @@ var states: Dictionary = {}
 var active_state: StateWorld
 
 func _ready() -> void:	
+	animated_sprite.scale = Vector2(resource.scale, resource.scale)
 	states["idle"] = StateCombatIdle.new()
 	states["attack"] = StateCombatAttacking.new()
 	states["hurt"] = StateCombatHurt.new()
@@ -31,7 +32,7 @@ func _ready() -> void:
 	)
 	
 	lifeBarLabel = lifeBar.get_node("hpLabel")
-	var enemySize = enemyTexture.get_size() * 10.0
+	var enemySize = enemyTexture.get_size() * resource.scale
 	var lifeBarHeight = enemySize[0] / 2
 	lifeBar.global_position = Vector2(426, lifeBarHeight)
 	currentHP = resource.max_health

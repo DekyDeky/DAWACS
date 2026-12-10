@@ -7,7 +7,7 @@ class_name EscapeMinigame
 @onready var panel : Panel = $Control/Panel
 @onready var obstacles_container : Node2D = $Control/Panel/ObstaclesContainer
 
-@export var projectile_texture : Texture
+@export var projectile_texture : SpriteFrames
 
 var y_coords = [168, 268, 368, 468]
 var x_coords = [0+160, 960]
