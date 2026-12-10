@@ -24,7 +24,7 @@ func physics_update(delta: float) -> void:
 	if direction.x < 0: character.animated_sprite.flip_h = false
 	elif direction.x > 0: character.animated_sprite.flip_h = true
 	character.visao.rotation = character.velocity.angle()
-	character.attack.rotation = character.velocity.angle()
+	character.visual_vision.rotation = character.velocity.angle()
 		
 	character.move_and_slide()
 	

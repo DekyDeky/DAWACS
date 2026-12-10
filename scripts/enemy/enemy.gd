@@ -5,11 +5,13 @@ class_name enemy
 @onready var animated_sprite: AnimatedSprite2D = %sprite
 @onready var visao: Node2D = %visao
 @onready var visual_vision : Polygon2D = $enter_area/Polygon2D
-@onready var attack: Node2D = $Ataque
+@onready var attack_range : CollisionShape2D = $Area2D/CollisionShape2D
 
 @onready var sfx_attacked: AudioStreamPlayer2D = $SFX/enemy_attacked
 @onready var sfx_sees: AudioStreamPlayer2D = $SFX/enemy_sees
 @onready var sfx_hit: AudioStreamPlayer2D = $SFX/enemy_hit
+
+@onready var timer : Timer = $Timer
 
 @export var ID : String
 @export var resource: EnemyResource
@@ -25,6 +27,8 @@ var states: Dictionary = {}
 var active_state: StateWorld
 
 func _ready() -> void:	
+	attack_range.scale = resource.attack_range_scale
+	visao.scale = resource.attack_range_scale
 	visual_vision.polygon = visao.polygon
 	
 	states["idle"] = StateIdle.new()
@@ -41,7 +45,6 @@ func _ready() -> void:
 		animated_sprite.flip_h = false
 		visao.rotation_degrees = 180.0
 		visual_vision.rotation_degrees = 180.0
-		attack.rotation_degrees = 180.0
 	
 	if(can_patrol):
 		active_state = states["patrol"]
@@ -62,23 +65,19 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		active_state.switch("attacking")
 
 func _on_enter_area_body_entered(body: Node2D) -> void:
-	if body == player_node and active_state != states["chasing"]:
+	timer.stop()
+	if body == player_node and active_state != states["chasing"] and active_state != states["attacking"]:
 		sfx_sees.play()
 		active_state.switch("chasing")
 		await sfx_sees.finished
 
 func _on_exit_area_body_exited(body: Node2D) -> void:
 	if body == player_node:
-		if (can_patrol):
-			active_state.switch("idle")
-			await get_tree().create_timer(1.0).timeout
-			active_state.switch("patrol")
-		else: 
-			active_state.switch("idle")
+		timer.start()
 			
 func _on_sprite_animation_finished() -> void:
 	if animated_sprite.sprite_frames == resource.textureAttack:
-		if $Ataque.get_overlapping_bodies().has(player_node):
+		if $Area2D.get_overlapping_bodies().has(player_node):
 			enterCombat(false)
 			await get_tree().create_timer(2.0).timeout
 		else:
@@ -108,3 +107,12 @@ func enterCombat(playerHaveAdvantage : bool):
 		
 	var world = get_tree().get_first_node_in_group("world")
 	world.enterCombat(playerHaveAdvantage)
+
+
+func _on_timer_timeout() -> void:
+	if (can_patrol):
+		active_state.switch("idle")
+		await get_tree().create_timer(1.0).timeout
+		active_state.switch("patrol")
+	else: 
+		active_state.switch("idle")

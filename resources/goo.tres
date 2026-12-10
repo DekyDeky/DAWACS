@@ -86,9 +86,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_b1tne")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"default",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5lups"]
@@ -171,7 +171,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_le1pq")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"default",
 "speed": 5.0
 }]
@@ -221,9 +221,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s8art")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"default",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i548d"]
@@ -271,7 +271,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ixpra")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"default",
 "speed": 5.0
 }]
@@ -316,7 +316,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_embny"]
@@ -402,7 +402,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2swer"]
@@ -465,10 +465,11 @@ animations = [{
 [resource]
 script = ExtResource("1_jgsts")
 name = "Goo"
-speed = 500.0
+speed = 350.0
 damage = Array[float]([5.0, 8.0])
 xp_range = Array[float]([10.0, 15.0])
 scale = 5.0
+attack_range_scale = Vector2(1.5, 1.5)
 textureIdle = SubResource("SpriteFrames_yi5ae")
 textureMovement = SubResource("SpriteFrames_6pk2x")
 textureAttack = SubResource("SpriteFrames_euf25")

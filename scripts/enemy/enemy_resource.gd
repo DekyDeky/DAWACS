@@ -9,6 +9,7 @@ extends Resource
 @export var xp_range : Array[float] = [5.0, 7.0]
 
 @export var scale : float = 10.0
+@export var attack_range_scale : Vector2 = Vector2(1.0, 1.0)
 
 @export_group("animationsWorld")
 @export var textureIdle: SpriteFrames

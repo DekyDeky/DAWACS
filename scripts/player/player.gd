@@ -14,6 +14,8 @@ var ataqueAcabou : bool = false
 var states: Dictionary = {}
 var active_state: StateWorld
 
+var can_move : bool = true
+
 func _ready() -> void:	
 	states["idle"] = StatePlayerIdle.new()
 	states["moving"] = StatePlayerMoving.new()
@@ -28,27 +30,17 @@ func switch_state(state_name: String) -> void:
 	active_state = states[state_name]
 
 func _physics_process(delta: float) -> void:
-	character_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	
-	if character_direction.x > 0: %sprite.flip_h = false
-	elif character_direction.x < 0: %sprite.flip_h = true
+	if(can_move):
+		character_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		
+		if character_direction.x > 0: %sprite.flip_h = false
+		elif character_direction.x < 0: %sprite.flip_h = true
 	
 	active_state.physics_update(delta)
-	#if character_direction:
-	#	velocity = character_direction * movement_speed
-	#	%sprite.play("walking")
-	#else:
-	#	velocity = velocity.move_toward(Vector2.ZERO, movement_speed)
-	#	$sprite.play("idle")
-	
-	#move_and_slide()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_attack"):
 		active_state.switch("attacking")
-#		print("VAI TOMANDO")
-#		%sprite.play("attacking")
-#		pass
 		
 func atacar() -> void:
 	var bodies = attackArea.get_overlapping_bodies()
