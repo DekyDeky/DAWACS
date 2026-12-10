@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://snfhguw35fkf"]
+
+[ext_resource type="Theme" uid="uid://crft0n3006ay2" path="res://ui_theme.tres" id="1_uehg5"]
+[ext_resource type="Script" uid="uid://do1m8c03jubb" path="res://scripts/end.gd" id="2_c7nib"]
+[ext_resource type="Shader" uid="uid://cp48o5ku3o1x2" path="res://shaders/ctv.gdshader" id="3_ctpw6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cu3y3"]
+shader = ExtResource("3_ctpw6")
+shader_parameter/curvature = 0.12
+shader_parameter/scanline_strength = 0.35
+shader_parameter/scanline_count = 360.0
+shader_parameter/scanline_speed = 0.0
+shader_parameter/mask_strength = 0.2
+shader_parameter/mask_size = 3.0
+shader_parameter/chroma_offset = 1.0
+shader_parameter/vignette_strength = 0.6
+shader_parameter/brightness = 1.15
+shader_parameter/flicker = 0.02
+shader_parameter/noise_amount = 0.03
+shader_parameter/border_color = Color(0, 0, 0, 1)
+
+[node name="End" type="Control" unique_id=228019259]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_uehg5")
+script = ExtResource("2_c7nib")
+
+[node name="Credits" type="Control" parent="." unique_id=510272735]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 3.0
+offset_right = -1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="back" type="Button" parent="Credits" unique_id=855391659]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.0
+offset_top = 540.0
+offset_right = 113.0
+offset_bottom = 615.0
+grow_horizontal = 2
+text = "Exit
+"
+
+[node name="Label" type="Label" parent="Credits" unique_id=338054235]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.5
+offset_top = -224.0
+offset_right = 153.5
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 128
+text = "End of the Demo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="info" type="Control" parent="Credits" unique_id=889222946]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 48.5
+offset_top = 232.0
+offset_right = 273.5
+offset_bottom = 635.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="design" type="Label" parent="Credits/info" unique_id=504432269]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 25.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "TADS-5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="names" type="Label" parent="Credits/info" unique_id=631293791]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 35.0
+offset_bottom = 256.0
+grow_horizontal = 2
+text = "Jogo desenvolvido como parte da matéria de Jogos Digitais do curso de Tecnologia em Análise e Desenvolvimento de Sistemas do IFPR, Campus Telêmaco Borba"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="names" type="Control" parent="Credits" unique_id=1699894419]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -273.5
+offset_top = 232.0
+offset_right = -48.5
+offset_bottom = 635.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="design" type="Label" parent="Credits/names" unique_id=1287309360]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 25.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Design & Programming"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="names" type="Label" parent="Credits/names" unique_id=1370322878]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 35.0
+offset_bottom = 60.0
+grow_horizontal = 2
+text = "Luis Branco
+Arabella Hideki"
+horizontal_alignment = 1
+
+[node name="sfx" type="Label" parent="Credits/names" unique_id=1490538175]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -16.5
+offset_top = 116.0
+offset_right = 15.5
+offset_bottom = 149.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Sound Effects"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="names2" type="Label" parent="Credits/names" unique_id=416763988]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 146.0
+offset_bottom = 199.0
+grow_horizontal = 2
+text = "Nikiname"
+horizontal_alignment = 1
+
+[node name="art" type="Label" parent="Credits/names" unique_id=1781674968]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 190.0
+offset_right = 16.0
+offset_bottom = 223.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Art"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="names3" type="Label" parent="Credits/names" unique_id=135388688]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 225.0
+offset_bottom = 278.0
+grow_horizontal = 2
+text = "Arabella Hideki
+Luis Branco"
+horizontal_alignment = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=198798985]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=726033397]
+material = SubResource("ShaderMaterial_cu3y3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Credits/back" to="." method="_on_back_pressed"]

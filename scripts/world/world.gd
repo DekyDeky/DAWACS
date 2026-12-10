@@ -2,8 +2,11 @@ extends Node
 
 @onready var CombatContainer : Node = $CombatContainer
 @onready var CombatScene : PackedScene = preload("res://scenes/combat.tscn")
+@onready var EndMenu : PackedScene = preload("res://scenes/End.tscn")
 
 @onready var main_theme : AudioStreamPlayer2D = $SFX/main_theme
+
+var end : bool = false
 
 func _ready() -> void:
 	if not Oficina.retomada.is_empty():
@@ -24,6 +27,8 @@ func enterCombat(playerAdvantage: bool) -> void:
 	
 	match GlobalCombat.actual_state:
 		GlobalCombat.state.win:
+			if(GlobalCombat.enemy_world.ID == "3"):
+				end = true
 			GlobalWorld.registrar_vitoria(GlobalCombat.enemy_world)
 			GlobalCombat.enemy_world.queue_free()
 		GlobalCombat.state.escaped:
@@ -36,3 +41,7 @@ func enterCombat(playerAdvantage: bool) -> void:
 	
 	GlobalCombat.enemy_world = null
 	get_tree().paused = false
+	
+	if end:
+		get_tree().change_scene_to_packed(EndMenu)
+		queue_free()

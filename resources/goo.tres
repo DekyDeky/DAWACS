@@ -465,6 +465,7 @@ animations = [{
 [resource]
 script = ExtResource("1_jgsts")
 name = "Goo"
+max_health = 1.0
 speed = 350.0
 damage = Array[float]([5.0, 8.0])
 xp_range = Array[float]([10.0, 15.0])
