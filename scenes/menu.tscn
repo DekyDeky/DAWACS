@@ -3,6 +3,9 @@
 [ext_resource type="Theme" uid="uid://crft0n3006ay2" path="res://ui_theme.tres" id="1_vjb58"]
 [ext_resource type="Shader" uid="uid://cp48o5ku3o1x2" path="res://shaders/ctv.gdshader" id="2_con2f"]
 [ext_resource type="Script" uid="uid://6d2olf3jgk3g" path="res://scripts/menu.gd" id="2_mhnvy"]
+[ext_resource type="AudioStream" uid="uid://cu6cp7id4crjd" path="res://sfx/themes/menu_theme.mp3" id="4_mhnvy"]
+[ext_resource type="AudioStream" uid="uid://bdtj1ltadq5ld" path="res://sfx/menu/game_start.mp3" id="5_4ytvr"]
+[ext_resource type="AudioStream" uid="uid://cn8kxrf3yt7ur" path="res://sfx/menu/mouse_hover.mp3" id="6_g3eks"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("2_con2f")
@@ -111,7 +114,7 @@ offset_bottom = 200.0
 grow_horizontal = 2
 text = "Credits"
 
-[node name="play" type="Button" parent="Main/buttons" unique_id=1972078449]
+[node name="play" type="Button" parent="Main/buttons" unique_id=1972078449 groups=["outro_som"]]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -133,6 +136,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Credits" type="Control" parent="." unique_id=497926072]
 visible = false
@@ -261,7 +265,17 @@ text = "Arabella Hideki
 Luis Branco"
 horizontal_alignment = 1
 
+[node name="theme" type="AudioStreamPlayer2D" parent="." unique_id=84265289]
+stream = ExtResource("4_mhnvy")
+
+[node name="start" type="AudioStreamPlayer2D" parent="." unique_id=380002411]
+stream = ExtResource("5_4ytvr")
+
+[node name="hover" type="AudioStreamPlayer2D" parent="." unique_id=514780762]
+stream = ExtResource("6_g3eks")
+
 [connection signal="pressed" from="Main/buttons/exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="Main/buttons/credits" to="." method="_on_credits_pressed"]
+[connection signal="mouse_entered" from="Main/buttons/play" to="." method="_on_play_mouse_entered"]
 [connection signal="pressed" from="Main/buttons/play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Credits/back" to="." method="_on_back_pressed"]

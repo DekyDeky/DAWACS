@@ -21,6 +21,7 @@ GlobalCombat="*uid://bgyobqlagcm21"
 GlobalPlayer="*uid://usqgy8v8h7sa"
 GlobalWorld="*uid://b7lwk8c6mcmko"
 Oficina="*res://scripts/forja/oficina.gd"
+GlobalUi="*uid://dgx0omkfoct5y"
 
 [display]
 
@@ -34,6 +35,7 @@ enemy=""
 projectile=""
 world=""
 UI=""
+outro_som=""
 
 [input]
 
