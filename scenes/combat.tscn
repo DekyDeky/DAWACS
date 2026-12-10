@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://2utxavsjbom7" path="res://scripts/combat/combat.gd" id="1_4l26h"]
 [ext_resource type="Theme" uid="uid://crft0n3006ay2" path="res://ui_theme.tres" id="2_aic3r"]
 [ext_resource type="FontFile" uid="uid://dopv2mj2piyou" path="res://fonts/VT323-Regular.ttf" id="2_qajva"]
+[ext_resource type="AudioStream" uid="uid://bnyfi2hqtnex2" path="res://sfx/themes/chase_theme.mp3" id="4_4l26h"]
+[ext_resource type="AudioStream" uid="uid://dm8finrhkkh65" path="res://sfx/enemies/enemy_hit_2.mp3" id="5_p71o4"]
+[ext_resource type="AudioStream" uid="uid://b6vrf2miof2u1" path="res://sfx/enemies/enemy_attack.mp3" id="6_vcae8"]
 
 [node name="Combat" type="Node" unique_id=448558956]
 script = ExtResource("1_4l26h")
@@ -248,6 +251,18 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="SFX" type="Node2D" parent="." unique_id=1683530684]
+
+[node name="combat_theme" type="AudioStreamPlayer2D" parent="SFX" unique_id=1397387397]
+stream = ExtResource("4_4l26h")
+volume_db = -10.0
+
+[node name="enemy_hit" type="AudioStreamPlayer2D" parent="SFX" unique_id=230452900]
+stream = ExtResource("5_p71o4")
+
+[node name="enemy_attack" type="AudioStreamPlayer2D" parent="SFX" unique_id=18106982]
+stream = ExtResource("6_vcae8")
 
 [connection signal="pressed" from="UI/Panel/btn_run" to="." method="_on_btn_run_pressed"]
 [connection signal="pressed" from="UI/Panel/btn_guard" to="." method="_on_btn_guard_pressed"]

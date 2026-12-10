@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ckrvh11n1bwhi" path="res://scenes/rooms/first_room.tscn" id="3_0vka0"]
 [ext_resource type="PackedScene" uid="uid://dvtbdc8dto20x" path="res://objects/world/player.tscn" id="3_yi5ae"]
 [ext_resource type="Shader" uid="uid://cp48o5ku3o1x2" path="res://shaders/ctv.gdshader" id="4_yi5ae"]
+[ext_resource type="AudioStream" uid="uid://c0lfo20xa16mn" path="res://sfx/themes/main_theme.mp3" id="5_jaeu2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("4_yi5ae")
@@ -41,3 +42,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="SFX" type="Node2D" parent="." unique_id=1011855616]
+
+[node name="main_theme" type="AudioStreamPlayer2D" parent="SFX" unique_id=515728609]
+stream = ExtResource("5_jaeu2")
+volume_db = -10.0

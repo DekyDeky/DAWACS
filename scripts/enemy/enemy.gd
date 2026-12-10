@@ -81,7 +81,8 @@ func _on_sprite_animation_finished() -> void:
 		if $Ataque.get_overlapping_bodies().has(player_node):
 			enterCombat(false)
 			await get_tree().create_timer(2.0).timeout
-		active_state.switch("chasing")
+		else:
+			active_state.switch("chasing")
 
 func enterCombat(playerHaveAdvantage : bool):
 	GlobalCombat.encounter = resource
@@ -97,5 +98,3 @@ func enterCombat(playerHaveAdvantage : bool):
 		
 	var world = get_tree().get_first_node_in_group("world")
 	world.enterCombat(playerHaveAdvantage)
-	
-		

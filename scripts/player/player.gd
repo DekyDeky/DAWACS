@@ -3,6 +3,9 @@ extends CharacterBody2D
 @onready var attackArea : Area2D = $Attack
 @onready var collision_attack : CollisionShape2D = $Attack/CollisionShape2D
 
+@onready var sfx_walk : AudioStreamPlayer2D = $SFX/walk
+@onready var sfx_attack : AudioStreamPlayer2D = $SFX/attack
+
 @export var movement_speed : float = 500
 var character_direction : Vector2
 @onready var character_sprites : AnimatedSprite2D = %sprite

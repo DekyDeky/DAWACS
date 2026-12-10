@@ -3,8 +3,11 @@ extends Node
 @onready var CombatContainer : Node = $CombatContainer
 @onready var CombatScene : PackedScene = preload("res://scenes/combat.tscn")
 
+@onready var main_theme : AudioStreamPlayer2D = $SFX/main_theme
+
 func _ready() -> void:
 	CombatContainer.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	main_theme.play()
 
 func enterCombat(playerAdvantage: bool) -> void:
 	print("Entrando em combate...")

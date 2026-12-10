@@ -30,6 +30,10 @@ extends Node
 
 @onready var DMGMult_Text_Value : Label = $UI/Panel/Player_Stats/Damage/Dmg_value
 
+@onready var combat_theme : AudioStreamPlayer2D = $SFX/combat_theme
+@onready var enemy_hit : AudioStreamPlayer2D = $SFX/enemy_hit
+@onready var enemy_attack : AudioStreamPlayer2D = $SFX/enemy_attack
+
 var enemy : EnemyCombat
 
 var triedToEscape : bool = false
@@ -42,6 +46,7 @@ signal close_text_box
 signal finished
 
 func _ready() -> void:
+	combat_theme.play()
 	TextContainer.hide()
 	encounter = GlobalCombat.encounter
 	enemyDamage = encounter.damage
@@ -87,6 +92,7 @@ func _on_btn_attack_pressed() -> void:
 	enemy.showLabel(damage)
 	
 	enemy.switch_state("hurt")
+	enemy_hit.play()
 	await textbox(encounter.name + " took " + str(damage) + " points of damage.")
 	
 	GlobalCombat.attackMultiplier = 0.0
@@ -137,6 +143,7 @@ func enemy_turn() -> void:
 	defineAllButtons(true)
 	var damageRng = rng.randf_range(enemy.resource.damage[0], enemy.resource.damage[0])
 	var damage = snapped(calc_damage(damageRng), 0.01)
+	enemy_attack.play()
 	enemy.switch_state("attack")
 	enemy.showLabel(damage)
 	player_take_damage(damage)

@@ -7,7 +7,7 @@ class_name DefenseMinigame
 @onready var DangersContainer : Node2D = $DangersContainer
 
 @export var panel : Panel
-@export var projectile_texture : Texture
+@export var projectile_texture : SpriteFrames
 
 signal minigameEnded
 

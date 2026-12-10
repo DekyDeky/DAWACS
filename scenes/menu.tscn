@@ -1,0 +1,243 @@
+[gd_scene format=3 uid="uid://bnvcj50k6sty6"]
+
+[ext_resource type="Theme" uid="uid://crft0n3006ay2" path="res://ui_theme.tres" id="1_vjb58"]
+[ext_resource type="Shader" uid="uid://cp48o5ku3o1x2" path="res://shaders/ctv.gdshader" id="2_con2f"]
+[ext_resource type="Script" uid="uid://6d2olf3jgk3g" path="res://scripts/menu.gd" id="2_mhnvy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("2_con2f")
+shader_parameter/curvature = 0.12
+shader_parameter/scanline_strength = 0.35
+shader_parameter/scanline_count = 360.0
+shader_parameter/scanline_speed = 0.0
+shader_parameter/mask_strength = 0.2
+shader_parameter/mask_size = 3.0
+shader_parameter/chroma_offset = 1.0
+shader_parameter/vignette_strength = 0.6
+shader_parameter/brightness = 1.15
+shader_parameter/flicker = 0.02
+shader_parameter/noise_amount = 0.03
+shader_parameter/border_color = Color(0, 0, 0, 1)
+
+[node name="Menu" type="Control" unique_id=2131957787]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_vjb58")
+script = ExtResource("2_mhnvy")
+
+[node name="Main" type="Control" parent="." unique_id=1130539708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Main" unique_id=682711225]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.5
+offset_top = -224.0
+offset_right = 153.5
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 128
+text = "DAWACS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buttons" type="Control" parent="Main" unique_id=1912737021]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.5
+offset_top = 245.0
+offset_right = 112.5
+offset_bottom = 648.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="exit" type="Button" parent="Main/buttons" unique_id=1556593132]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.5
+offset_top = 250.0
+offset_right = 112.5
+offset_bottom = 325.0
+grow_horizontal = 2
+text = "Exit"
+
+[node name="credits" type="Button" parent="Main/buttons" unique_id=794749143]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.5
+offset_top = 125.0
+offset_right = 112.5
+offset_bottom = 200.0
+grow_horizontal = 2
+text = "Credits"
+
+[node name="play" type="Button" parent="Main/buttons" unique_id=1972078449]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.5
+offset_right = 112.5
+offset_bottom = 75.0
+grow_horizontal = 2
+text = "Play
+"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=953380895]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=498972470]
+material = SubResource("ShaderMaterial_g4v7s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Credits" type="Control" parent="." unique_id=497926072]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="back" type="Button" parent="Credits" unique_id=1095245243]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.5
+offset_top = 513.0
+offset_right = 112.5
+offset_bottom = 588.0
+grow_horizontal = 2
+text = "Back"
+
+[node name="Label" type="Label" parent="Credits" unique_id=353765610]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.5
+offset_top = -224.0
+offset_right = 153.5
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 128
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="names" type="Control" parent="Credits" unique_id=144976131]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.5
+offset_top = 245.0
+offset_right = 112.5
+offset_bottom = 648.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="design" type="Label" parent="Credits/names" unique_id=1894276341]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 25.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Design & Programming"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="names" type="Label" parent="Credits/names" unique_id=820146341]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 35.0
+offset_bottom = 60.0
+grow_horizontal = 2
+text = "Luis Henrique
+Arabella Hideki"
+horizontal_alignment = 1
+
+[node name="sfx" type="Label" parent="Credits/names" unique_id=1440470550]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 112.0
+offset_right = 16.0
+offset_bottom = 145.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Sound Effects"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="names2" type="Label" parent="Credits/names" unique_id=237071753]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 146.0
+offset_bottom = 199.0
+grow_horizontal = 2
+text = "Nikiname"
+horizontal_alignment = 1
+
+[node name="art" type="Label" parent="Credits/names" unique_id=573738305]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 190.0
+offset_right = 16.0
+offset_bottom = 223.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Art"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="names3" type="Label" parent="Credits/names" unique_id=416616561]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 225.0
+offset_bottom = 278.0
+grow_horizontal = 2
+text = "Arabella Hideki"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Main/buttons/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Main/buttons/credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="Main/buttons/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Credits/back" to="." method="_on_back_pressed"]

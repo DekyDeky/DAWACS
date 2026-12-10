@@ -5,6 +5,7 @@ func enter():
 	character.velocity = Vector2.ZERO
 	if character.character_sprites:
 		character.character_sprites.play("attacking")
+		character.sfx_attack.play()
 	
 func exit():
 	pass

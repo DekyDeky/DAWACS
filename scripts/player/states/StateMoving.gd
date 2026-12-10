@@ -4,8 +4,10 @@ class_name StatePlayerMoving
 func enter():
 	if character.character_sprites:
 		character.character_sprites.play("walking")
+		character.sfx_walk.play()
 	
 func exit():
+	character.sfx_walk.stop()
 	pass
 
 func physics_update(delta: float) -> void:
